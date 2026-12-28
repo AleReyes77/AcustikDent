@@ -11,7 +11,7 @@
 | Quiero | Hago |
 | --- | --- |
 | El sitio completo | `npm start`, o **F5** en VS Code. Abre `http://localhost:5590` |
-| Una copia sin servidor | `npm run vista` y después **Go Live** |
+| Una copia sin servidor | `npm run vista` y después **Go Live**. Abre `http://127.0.0.1:5595` |
 | Entrar al panel | `~/.venvs/sordina/bin/python manage.py createsuperuser` (en Windows, dentro de WSL) y luego `/admin/` |
 | Producción | Copia `.env.example` como `.env`, complétalo y ejecuta `docker compose up --build` |
 
