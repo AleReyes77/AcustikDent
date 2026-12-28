@@ -1,0 +1,14 @@
+<section class="acto acto--opiniones" id="opiniones" data-nombre="Opiniones" data-tinta="oscura" data-cuerdas="nada" aria-labelledby="t-opiniones">
+  <div class="acto__foro opiniones">
+    {% include "partes/fondo.html" with foto="seda-clara" hondo=".06" corte="costillas" sombra=".12 0 0 -.4" %}
+    <h2 class="opiniones__titulo" id="t-opiniones">Lo que dicen al salir</h2>
+    <ul class="opiniones__lista" data-opiniones>
+      {% for o in opiniones %}
+      <li class="opinion">
+        <blockquote class="opinion__texto">{{ o.texto }}</blockquote>
+        <p class="opinion__autor">{{ o.autor }}{% if o.tratamiento %}, {{ o.tratamiento.nombre|lower }}{% endif %}{% if o.muestra %} <span class="opinion__muestra">Opinión de muestra</span>{% endif %}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+x-sitio: &sitio
+  build: { context: ., target: sitio }
+  image: sordina
+  environment:
+    SECRET_KEY: ${SECRET_KEY:?Falta SECRET_KEY en .env}
+    DATABASE_URL: postgresql://sordina:${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}@db:5432/sordina
+    REDIS_URL: redis://redis:6379/0
+    ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost}
+    SITE_URL: ${SITE_URL:-http://localhost:8000}
+    SECURE_SSL_REDIRECT: ${SECURE_SSL_REDIRECT:-False}
+    # Nginx es un proxy nuestro. Suma uno por cada balanceador que pongas delante.
+    TRUSTED_PROXIES: ${TRUSTED_PROXIES:-1}
+    SORDINA_DEMO: ${SORDINA_DEMO:-True}
+    STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+    STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+    EMAIL_HOST: ${EMAIL_HOST:-localhost}
+    EMAIL_PORT: ${EMAIL_PORT:-587}
+    EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+    EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+    DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-Sordina <citas@sordina.example>}
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: sordina
+      POSTGRES_DB: sordina
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
+    volumes: ["datos:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sordina"]
+      interval: 5s
+      retries: 12
+    restart: unless-stopped
+
+  # Caché, sesiones y límites de intentos. Si se borra, no se pierde ninguna cita.
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 12
+    restart: unless-stopped
+
+  # Corre una vez y termina: así varias copias de `web` nunca migran a la vez.
+  preparar:
+    <<: *sitio
+    command: sh -c "python manage.py migrate --noinput && python manage.py poblar"
+    healthcheck: { disable: true }
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  web:
+    <<: *sitio
+    read_only: true
+    tmpfs: [/tmp]
+    volumes: ["media:/app/media"]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      redis: { condition: service_healthy }
+      preparar: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  nginx:
+    build: { context: ., target: puerta }
+    image: sordina-nginx
+    environment:
+      ESQUEMA: ${ESQUEMA:-}
+    ports: ["${PORT:-8000}:8080"]
+    volumes: ["media:/srv/media:ro"]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      web: { condition: service_healthy }
+    restart: unless-stopped
+
+volumes:
+  datos:
+  media:

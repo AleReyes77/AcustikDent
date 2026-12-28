@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Mi cuenta, Sordina{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block contenido %}
+<section class="hoja" data-tinta="clara">
+  {% include "partes/fondo.html" with foto="sala" corte="gota" primera=1 %}
+  <h1 class="hoja__titulo" data-callar><span class="linea">Hola, {{ user.get_short_name }}</span></h1>
+  {% include "partes/mensajes.html" %}
+  <h2 class="hoja__sub">Lo que viene</h2>
+  {% if proximas %}<ul class="citas">{% for c in proximas %}<li><a href="{{ c.get_absolute_url }}"><b>{{ c.inicio|date:"l j \d\e F, H:i" }}</b> <span>{{ c.tratamiento.nombre }} con {{ c.especialista.nombre }}</span></a></li>{% endfor %}</ul>
+  {% else %}<p class="hoja__texto">No tienes citas pendientes.</p><p><a class="boton" href="{% url 'citas:reservar' %}">Reservar cita</a></p>{% endif %}
+  {% if pasadas %}<h2 class="hoja__sub">Lo que ya pasó</h2><ul class="citas citas--pasadas">{% for c in pasadas %}<li><a href="{{ c.get_absolute_url }}"><b>{{ c.inicio|date:"j \d\e F \d\e Y" }}</b> <span>{{ c.tratamiento.nombre }}, {{ c.get_estado_display }}</span></a></li>{% endfor %}</ul>{% endif %}
+  <h2 class="hoja__sub">Tus datos</h2>
+  <form class="ficha" method="post">{% csrf_token %}{% include "cuentas/_campos.html" %}<p><button class="boton boton--linea" type="submit">Guardar</button></p></form>
+  <div class="hoja__salidas">
+    <form method="post" action="{% url 'cuentas:salir' %}">{% csrf_token %}<button class="enlace" type="submit">Cerrar sesión</button></form>
+    <form method="post" action="{% url 'cuentas:borrar' %}" data-confirma="Se borran tu cuenta y tus datos. No se puede deshacer. ¿Seguimos?">{% csrf_token %}<button class="enlace" type="submit">Borrar mi cuenta y mis datos</button></form>
+  </div>
+</section>
+{% endblock %}

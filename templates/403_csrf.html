@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Vuelve a intentarlo, Sordina{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block contenido %}
+<section class="hoja hoja--alta" data-tinta="clara">
+  {% include "partes/fondo.html" with foto="puerta" corte="gota" primera=1 %}
+  <h1 class="hoja__titulo" data-callar><span class="linea">La página se quedó abierta mucho rato</span></h1>
+  <p class="hoja__texto">Por seguridad, el formulario venció y no se guardó nada. Regresa, recarga la página y envíalo otra vez.</p>
+  <p><a class="boton" href="{% url 'clinica:inicio' %}">Volver al inicio</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Revisa tu correo, Sordina{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block contenido %}
+<section class="hoja" data-tinta="clara">
+  {% include "partes/fondo.html" with foto="puerta" corte="gota" primera=1 %}
+  <h1 class="hoja__titulo" data-callar><span class="linea">Revisa tu correo</span></h1>
+  <p class="hoja__texto">Si hay una cuenta con ese correo, el enlace va en camino. Mira también en la carpeta de correo no deseado.</p>
+  {% include "partes/mensajes.html" %}
+  <p><a class="boton" href="{% url 'cuentas:entrar' %}">Volver a entrar</a></p>
+</section>
+{% endblock %}

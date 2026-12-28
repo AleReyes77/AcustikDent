@@ -1,0 +1,10 @@
+{% autoescape off %}Hola, {{ user.nombre }}:
+
+Alguien pidió una contraseña nueva para tu cuenta en Sordina. Si fuiste tú, créala aquí:
+
+{{ protocol }}://{{ domain }}{% url 'cuentas:nueva_clave' uidb64=uid token=token %}
+
+Si no fuiste tú, no hagas nada: tu contraseña sigue igual.
+
+Sordina
+{% endautoescape %}

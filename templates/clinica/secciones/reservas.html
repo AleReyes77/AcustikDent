@@ -1,0 +1,9 @@
+<section class="acto acto--reservas" id="reservas" data-nombre="Reservas" data-tinta="clara" data-cuerdas="nada" aria-labelledby="t-reservas">
+  {% include "partes/fondo.html" with foto="seda-clara" video="agua-clara" corte="gota" sombra=".3 0 .2 .26" %}
+  <div class="reservas">
+    <h2 class="reservas__titulo" id="t-reservas" data-callar><span class="linea">Elige tu hora</span></h2>
+    <p class="reservas__texto">Es la agenda de verdad: lo que ves libre, está libre. No pagas nada para reservar y puedes cambiar la hora hasta {{ reglas.horas_para_cambiar }} horas antes.</p>
+    {% include "citas/_formulario.html" %}
+    <p class="solo-sin-js"><a class="boton" href="{% url 'citas:reservar' %}">Ver las horas libres</a></p>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+{% autoescape off %}Hola, {{ cita.nombre }}:
+
+Tu cita en Sordina quedó guardada.
+
+{{ cita.inicio|date:"l j \d\e F" }}, a las {{ cita.inicio|date:"H:i" }}
+{{ cita.tratamiento.nombre }} con {{ cita.especialista.nombre }}
+Total: ${{ cita.total|floatformat:"-2g" }}
+Código: {{ cita.codigo }}
+
+Para verla, cambiarla o cancelarla (hasta {{ reglas.horas_para_cambiar }} horas antes):
+{{ sitio }}{{ cita.get_absolute_url }}
+
+Ese enlace es solo tuyo: no lo compartas.
+
+Sordina
+{% endautoescape %}

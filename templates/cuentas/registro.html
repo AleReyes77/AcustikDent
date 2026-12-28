@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Crear una cuenta, Sordina{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block contenido %}
+<section class="hoja" data-tinta="clara">
+  {% include "partes/fondo.html" with foto="sofa" corte="gota" primera=1 %}
+  <h1 class="hoja__titulo" data-callar><span class="linea">Crea tu cuenta</span></h1>
+  <p class="hoja__texto">Guarda tus datos para no escribirlos cada vez y junta todas tus citas en un lugar.</p>
+  {% include "partes/mensajes.html" %}
+  <form class="ficha" method="post">{% csrf_token %}{% include "cuentas/_campos.html" %}
+    <p><button class="boton" type="submit">Crear cuenta</button> <a class="enlace" href="{% url 'cuentas:entrar' %}">Ya tengo una</a></p>
+  </form>
+</section>
+{% endblock %}

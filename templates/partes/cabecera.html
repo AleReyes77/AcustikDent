@@ -1,0 +1,8 @@
+<header class="cabecera">
+  <a class="cabecera__marca" href="{% url 'clinica:inicio' %}" aria-label="Sordina, inicio">{% include "partes/marca.html" %}</a>
+  <div class="cabecera__fin">
+    <button class="cabecera__boton solo-vivo" type="button" data-sonido aria-pressed="false">Sonido <span data-sonido-estado>apagado</span></button>
+    <button class="cabecera__boton" type="button" data-abre-menu aria-haspopup="dialog" aria-controls="menu">Menú</button>
+    <a class="boton boton--chico" href="{% url 'citas:reservar' %}" data-a-reservas data-iman>Reservar</a>
+  </div>
+</header>

@@ -1,0 +1,30 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<ol class="breadcrumbs"><li><a href="{% url 'admin:index' %}">Inicio</a></li><li aria-current="page">Agenda</li></ol>{% endblock %}
+{% block content %}
+<nav class="agenda__dias" aria-label="Cambiar de día">
+  <a class="button" href="?dia={{ ayer|date:'Y-m-d' }}">Día anterior</a>
+  <strong>{{ dia|date:"l j \d\e F" }}</strong>
+  <a class="button" href="?dia={{ manana|date:'Y-m-d' }}">Día siguiente</a>
+  <form method="get"><label>Ir a <input type="date" name="dia" value="{{ dia|date:'Y-m-d' }}"></label> <button>Ver</button></form>
+</nav>
+<div class="agenda">
+  <ol class="agenda__horas" aria-hidden="true">{% for h in horas %}<li>{{ h }}:00</li>{% endfor %}</ol>
+  {% for columna in columnas %}
+  <section class="agenda__columna">
+    <h2>{{ columna.especialista.nombre }}</h2>
+    <div class="agenda__dia">
+      {% for c in columna.citas %}
+      <a class="agenda__cita estado--{{ c.cita.estado }}" data-fila="{{ c.fila }}" data-alto="{{ c.alto }}" href="{{ c.enlace }}">
+        <b>{{ c.cita.inicio|date:"H:i" }}</b> {{ c.cita.nombre }}<br>{{ c.cita.tratamiento }}
+      </a>
+      {% empty %}<p>Sin citas.</p>{% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+<script nonce="{{ csp_nonce }}">
+  for (const cita of document.querySelectorAll(".agenda__cita")) {
+    cita.style.gridRow = `${cita.dataset.fila} / span ${cita.dataset.alto}`;
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,111 @@
+:root {
+  --caja: #14120e;
+  --fieltro: #2a3026;
+  --laton: #c39a4e;
+  --laton-claro: #e8ce93;
+  --porcelana: #e4e2d9;
+  --corcho: #8c6a48;
+  --papel: #f1ede2;
+  --tinta: #1b1710;
+  --texto: var(--papel);
+  --suave: color-mix(in srgb, var(--papel) 76%, transparent);
+  --borde: clamp(1.25rem, 4.2vw, 5rem);
+  --t0: clamp(1rem, 0.94rem + 0.28vw, 1.22rem);
+  --t1: clamp(1.15rem, 1.02rem + 0.6vw, 1.6rem);
+  --t2: clamp(1.45rem, 1.1rem + 1.4vw, 2.5rem);
+  --t3: clamp(2.1rem, 1.3rem + 3.3vw, 4.8rem);
+  --t4: clamp(2.35rem, 1.1rem + 6.4vw, 8.6rem);
+  --sale: cubic-bezier(0.16, 1, 0.3, 1);
+  /* El signo de diminuendo: ancho donde suena, estrecho donde calla. */
+  --cuna: polygon(0 0, 100% 24%, 100% 76%, 0 100%);
+  --lleno: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { background: var(--caja); -webkit-text-size-adjust: 100%; scrollbar-width: none; scroll-padding-top: 5.5rem; }
+html[data-pagina="inicio"] { scroll-padding-top: 0; }
+html::-webkit-scrollbar { display: none; }
+html:not(.js) { scrollbar-width: auto; }
+body {
+  font: 420 var(--t0) / 1.55 "Instrument Sans Variable", system-ui, sans-serif;
+  color: var(--texto);
+  background: var(--caja);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.gl body { background: none; }
+h1, h2, h3, .letra-grande { font-family: "Hepta Slab Variable", Rockwell, serif; font-weight: 300; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+img, video, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+ul, ol { list-style: none; padding: 0; }
+dl, dd, blockquote, figure, fieldset { margin: 0; padding: 0; border: 0; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+::selection { background: var(--laton); color: var(--caja); }
+main:focus { outline: none; }
+.linea { display: block; white-space: nowrap; }
+.palabra { display: inline-block; white-space: nowrap; }
+.letra { display: inline-block; will-change: font-weight; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.saltar { position: fixed; z-index: 90; left: 1rem; top: -5rem; padding: 0.8rem 1.2rem; background: var(--papel); color: var(--tinta); }
+.saltar:focus { top: 1rem; }
+html:not(.js) .solo-js, .js .solo-sin-js, html:not(.vivo) .solo-vivo { display: none !important; }
+
+/* Botón: una cuña que se abre al acercarse, como subir el volumen. */
+.boton {
+  display: inline-flex; align-items: center; justify-content: flex-start;
+  min-height: 3.5rem; padding: 0.6rem 2.6rem 0.6rem 1.5rem;
+  background: var(--laton); color: var(--caja);
+  font-variation-settings: "wdth" 92; font-weight: 640; text-decoration: none; text-align: left; line-height: 1.15;
+  clip-path: var(--cuna); cursor: pointer;
+  transition: clip-path 0.6s var(--sale), background-color 0.4s, font-variation-settings 0.6s var(--sale);
+}
+.boton:hover, .boton:focus-visible { clip-path: var(--lleno); background: var(--laton-claro); font-variation-settings: "wdth" 100; }
+.boton:focus-visible { outline: 3px solid var(--caja); outline-offset: -7px; }
+.boton:active { background: var(--papel); }
+.boton--chico { min-height: 2.75rem; padding: 0.4rem 1.7rem 0.4rem 1rem; font-size: 1rem; }
+.boton--grande { min-height: 4.5rem; padding: 0.8rem 4rem 0.8rem 1.8rem; font-size: var(--t1); }
+.boton--linea { background: var(--papel); }
+.boton[disabled], .boton[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+.enlace { display: inline-block; padding: 0.55rem 0; text-decoration: underline; font-weight: 560; background: none; cursor: pointer; }
+.enlace:hover { text-decoration-thickness: 3px; }
+
+.campo { display: grid; gap: 0.35rem; }
+.campo label, .horas legend { font-weight: 560; }
+.campo input:not([type="checkbox"]), .campo select {
+  width: 100%; min-height: 3.1rem; padding: 0.5rem 0.9rem; border: 0; border-bottom: 2px solid currentColor; border-radius: 0;
+  background: color-mix(in srgb, currentColor 8%, transparent); color: inherit; font-size: max(16px, 1em);
+}
+.campo select option { color: var(--tinta); background: var(--papel); }
+.campo input::placeholder { color: inherit; opacity: 0.62; }
+.campo input[aria-invalid="true"] { border-color: #b3261e; }
+.campo--acepto { grid-template-columns: auto 1fr; align-items: start; column-gap: 0.8rem; }
+.campo--acepto label { font-weight: 420; }
+.campo--acepto input { width: 1.45rem; height: 1.45rem; margin-top: 0.1rem; accent-color: var(--corcho); }
+.campo--acepto .error { grid-column: 1 / -1; }
+.campo__junto { display: flex; gap: 1rem; align-items: center; }
+.campo__ayuda { font-size: 0.92em; opacity: 0.8; }
+.error { font-weight: 600; color: #ffb4a6; }
+.error:empty { display: none; }
+[data-tinta="oscura"] .error, .cita .error { color: #9b1c12; }
+
+.datos { display: grid; gap: 0.9rem; }
+.datos > div { display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr; gap: 1rem; }
+.datos dt { opacity: 0.78; }
+.datos dd { font-weight: 560; }
+.mensajes { margin-block: 1.5rem; }
+.mensaje { padding: 1rem 2.5rem 1rem 1.25rem; background: var(--papel); color: var(--tinta); font-weight: 560; clip-path: polygon(0 0, 100% 12%, 100% 88%, 0 100%); }
+
+/* Paso de una página a otra: la nueva entra como una cuña que se abre. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: se-calla 0.55s var(--sale) both; }
+  ::view-transition-new(root) { animation: se-abre 0.85s var(--sale) both; }
+  @keyframes se-calla { to { opacity: 0; transform: scale(0.97); } }
+  @keyframes se-abre { from { clip-path: polygon(0 50%, 100% 50%, 100% 50%, 0 50%); } 45% { clip-path: polygon(0 0, 100% 42%, 100% 58%, 0 100%); } to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+  .vivo .fondo { animation: respira 22s ease-in-out infinite alternate; }
+  @keyframes respira { from { transform: scale(1.02); } to { transform: scale(1.14) translate(-1.6%, 1.2%); } }
+}

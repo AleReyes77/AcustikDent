@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load static l10n %}
+{% block titulo %}{{ tratamiento.nombre }} en Managua, ${{ tratamiento.precio|floatformat:"-2g" }}. Sordina{% endblock %}
+{% block descripcion %}{{ tratamiento.frase }} {{ tratamiento.duracion }} minutos, ${{ tratamiento.precio|floatformat:"-2g" }}. Mira las horas libres y reserva directo.{% endblock %}
+{% block og_titulo %}{{ tratamiento.nombre }} en Sordina{% endblock %}
+{% block og_descripcion %}{{ tratamiento.frase }}{% endblock %}
+{% block cabeza %}<script type="application/ld+json" nonce="{{ csp_nonce }}">{"@context":"https://schema.org","@type":"Offer","price":"{{ tratamiento.precio|unlocalize }}","priceCurrency":"USD","seller":{"@type":"Dentist","name":"Sordina"},"itemOffered":{"@type":"MedicalProcedure","name":"{{ tratamiento.nombre|escapejs }}","description":"{{ tratamiento.descripcion|escapejs }}"}}</script>{% endblock %}
+{% block contenido %}
+<article class="detalle" data-tinta="clara">
+  <header class="detalle__cabeza">
+    <div class="detalle__marco"><img class="detalle__foto" src="{{ tratamiento.imagen }}" alt="" fetchpriority="high" data-otra-foto></div>
+    <h1 class="detalle__titulo" data-callar>{{ tratamiento.nombre }}</h1>
+    <p class="detalle__frase">{{ tratamiento.frase }}</p>
+  </header>
+  <div class="detalle__cuerpo">
+    <p class="detalle__texto">{{ tratamiento.descripcion }}</p>
+    <dl class="datos">
+      <div><dt>Precio</dt><dd>${{ tratamiento.precio|floatformat:"-2g" }}{% if tratamiento.precio_nota %} {{ tratamiento.precio_nota }}{% endif %}</dd></div>
+      <div><dt>Duración</dt><dd>{{ tratamiento.duracion }} minutos</dd></div>
+      <div><dt>Lo atiende</dt><dd>{% for e in especialistas %}{{ e.nombre }}{% if not forloop.last %} o {% endif %}{% endfor %}</dd></div>
+      <div><dt>Próxima hora libre</dt><dd data-libre data-slug="{{ tratamiento.slug }}">Consúltala al reservar</dd></div>
+    </dl>
+    <p><a class="boton boton--grande" href="{% url 'citas:reservar' %}?tratamiento={{ tratamiento.slug }}" data-iman>Reservar cita</a></p>
+  </div>
+  <section class="pasos" aria-labelledby="t-pasos">
+    <h2 class="pasos__titulo" id="t-pasos" data-callar>Qué pasa en la cita</h2>
+    <ol class="pasos__lista">{% for paso in tratamiento.lista_de_pasos %}<li class="paso">{{ paso }}</li>{% endfor %}</ol>
+  </section>
+  <a class="siguiente" href="{{ siguiente.get_absolute_url }}"><img class="siguiente__foto" src="{{ siguiente.imagen }}" alt="" loading="lazy"><span class="siguiente__antes">Ver también</span> <span class="siguiente__nombre">{{ siguiente.nombre }}</span></a>
+</article>
+{% endblock %}

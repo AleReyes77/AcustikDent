@@ -1,0 +1,35 @@
+{% load l10n %}
+<form class="cita solo-js" method="post" action="{% url 'citas:reservar' %}" data-cita novalidate
+  data-calendario="{% url 'citas:api_calendario' %}" data-horas="{% url 'citas:api_horas' %}" data-cotizar="{% url 'citas:api_cotizar' %}" data-agenda="{{ reglas.dias_de_agenda|unlocalize }}">
+  {% csrf_token %}
+  <input type="hidden" name="envio" value="{{ envio|default:'' }}">
+  <div class="cita__que">
+    <p class="campo"><label for="c-tratamiento">Qué necesitas</label>
+      <select id="c-tratamiento" name="tratamiento">{% for t in tratamientos %}<option value="{{ t.slug }}"{% if t.slug == elegido %} selected{% endif %}>{{ t.nombre }}</option>{% endfor %}</select></p>
+    <p class="campo"><label for="c-especialista">Con quién</label>
+      <select id="c-especialista" name="especialista"><option value="">Quien esté libre</option>{% for e in especialistas %}<option value="{{ e.slug }}" data-atiende="{% for t in e.tratamientos.all %}{{ t.slug }} {% endfor %}"{% if e.slug == con %} selected{% endif %}>{{ e.nombre }}</option>{% endfor %}</select></p>
+  </div>
+  <div class="cita__cuando">
+    <div class="calendario" data-mes>
+      <div class="calendario__barra"><button type="button" data-mes-paso="-1" aria-label="Mes anterior">Antes</button><p class="calendario__mes" data-mes-nombre aria-live="polite"></p><button type="button" data-mes-paso="1" aria-label="Mes siguiente">Después</button></div>
+      <div class="calendario__semana" aria-hidden="true"><span>lun</span><span>mar</span><span>mié</span><span>jue</span><span>vie</span><span>sáb</span><span>dom</span></div>
+      <div class="calendario__dias" data-dias role="group" aria-label="Días con horas libres"></div>
+      <p class="calendario__pista">Cuanto más grueso el número, más horas libres.</p>
+    </div>
+    <fieldset class="horas"><legend data-horas-titulo>Elige un día</legend><div class="horas__lista" data-horas-lista></div><p class="error" data-error="inicio" role="alert"></p></fieldset>
+  </div>
+  <div class="cita__datos">
+    <p class="campo"><label for="c-nombre">Tu nombre</label><input id="c-nombre" name="nombre" autocomplete="name" maxlength="120" required value="{{ form.nombre.value|default_if_none:'' }}"><span class="error" data-error="nombre" role="alert"></span></p>
+    <p class="campo"><label for="c-telefono">Teléfono</label><input id="c-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" required value="{{ form.telefono.value|default_if_none:'' }}"><span class="error" data-error="telefono" role="alert"></span></p>
+    <p class="campo"><label for="c-correo">Correo</label><input id="c-correo" name="correo" type="email" autocomplete="email" maxlength="254" required value="{{ form.correo.value|default_if_none:'' }}"><span class="error" data-error="correo" role="alert"></span></p>
+    <p class="campo"><label for="c-nota">Algo que debamos saber (opcional)</label><input id="c-nota" name="nota" maxlength="300" placeholder="Alergias, miedo a las agujas, lo que sea"></p>
+    <p class="campo campo--cupon"><label for="c-cupon">Cupón (opcional)</label><span class="campo__junto"><input id="c-cupon" name="cupon" maxlength="20" autocomplete="off" autocapitalize="characters"><button type="button" class="enlace" data-aplicar>Aplicar</button></span><span class="error" data-error="cupon" role="alert"></span></p>
+    <p class="campo campo--acepto"><input id="c-acepto" name="acepto" type="checkbox" value="1" required><label for="c-acepto">Acepto que guarden estos datos para atender mi cita. <a href="{% url 'clinica:privacidad' %}" target="_blank">Qué hacen con ellos</a></label><span class="error" data-error="acepto" role="alert"></span></p>
+  </div>
+  <div class="cita__resumen" aria-live="polite">
+    <p class="resumen__frase" data-resumen>Elige un día y una hora.</p>
+    <dl class="resumen__precio"></dl>
+    <p class="error" data-error="__all__" role="alert"></p>
+    <button class="boton boton--grande" type="submit" data-iman>Reservar cita</button>
+  </div>
+</form>

@@ -1,0 +1,18 @@
+<section class="acto acto--laboratorio" id="laboratorio" data-nombre="Laboratorio" data-tinta="oscura" data-cuerdas="nada" aria-labelledby="t-laboratorio">
+  {% include "partes/fondo.html" with foto="esmalte" hondo=".04" corte="pan-de-oro" sombra=".12 0 .62 -.16" %}
+  <div class="laboratorio">
+    <h2 class="laboratorio__titulo" id="t-laboratorio" data-callar><span class="linea">La carta</span> <span class="linea">del laboratorio</span></h2>
+    <p class="laboratorio__texto">Con esto hacemos tus piezas. Pide el material que quieras: te decimos si conviene y por qué.</p>
+    <div class="laboratorio__ventana" data-ventana aria-hidden="true"></div>
+    <ul class="carta">
+      {% for m in materiales %}
+      <li class="carta__fila" data-material="{{ m.imagen }}" tabindex="-1">
+        <img class="carta__foto" src="{{ m.imagen_chica }}" alt="" loading="lazy" decoding="async">
+        <h3 class="carta__nombre">{{ m.nombre }}</h3>
+        <p class="carta__uso">{{ m.uso }}. {{ m.aspecto }}</p>
+        <p class="carta__fuerza"><span>Resistencia</span> {{ m.resistencia }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

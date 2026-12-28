@@ -1,0 +1,9 @@
+{% autoescape off %}Hola, {{ cita.nombre }}:
+
+Cancelamos tu cita {{ cita.codigo }} del {{ cita.inicio|date:"l j \d\e F" }} a las {{ cita.inicio|date:"H:i" }}.
+
+Cuando quieras volver:
+{{ sitio }}/reservar/
+
+Sordina
+{% endautoescape %}

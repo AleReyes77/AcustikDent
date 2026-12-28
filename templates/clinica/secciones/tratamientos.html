@@ -1,0 +1,24 @@
+{% load static %}
+<section class="acto acto--tratamientos" id="tratamientos" data-nombre="Tratamientos" data-tinta="clara" data-cuerdas="nada" aria-labelledby="t-tratamientos">
+  <div class="acto__foro tratamientos">
+    {% include "partes/fondo.html" with foto="seda-negra" hondo=".09" corte="listones" sombra=".35 0 .35 .35" %}
+    <h2 class="tratamientos__titulo" id="t-tratamientos" data-callar><span class="linea">Lo que hacemos</span> <span class="linea">y lo que cuesta</span></h2>
+    <ul class="tratamientos__lista" data-piezas>
+      {% for t in tratamientos %}
+      <li class="pieza" data-pieza="{{ t.imagen }}" data-relieve="{{ t.relieve }}" data-slug="{{ t.slug }}">
+        <button class="pieza__nombre" type="button" aria-expanded="false" aria-controls="pieza-{{ t.slug }}">{{ t.nombre }}</button>
+        <div class="pieza__ficha" id="pieza-{{ t.slug }}">
+          <img class="pieza__foto" src="{{ t.imagen_chica }}" alt="" loading="lazy" decoding="async">
+          <p class="pieza__frase">{{ t.frase }}</p>
+          <dl class="pieza__datos">
+            <div><dt>Precio</dt><dd><b>${{ t.precio|floatformat:"-2g" }}</b>{% if t.precio_nota %} {{ t.precio_nota }}{% endif %}</dd></div>
+            <div><dt>Duración</dt><dd>{{ t.duracion }} minutos</dd></div>
+            <div><dt>Próxima hora libre</dt><dd data-libre>Consúltala al reservar</dd></div>
+          </dl>
+          <p class="pieza__acciones"><a class="boton" href="{% url 'citas:reservar' %}?tratamiento={{ t.slug }}" data-reserva="{{ t.slug }}">Reservar</a> <a class="enlace" href="{{ t.get_absolute_url }}">Qué pasa en la cita</a></p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

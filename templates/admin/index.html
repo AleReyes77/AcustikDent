@@ -1,0 +1,33 @@
+{% extends "admin/index.html" %}
+{% load panel %}
+{% block content %}
+{% if perms.citas.view_cita %}
+{% resumen_del_panel as r %}
+<section class="resumen" aria-label="Resumen">
+  <p><strong>{{ r.hoy }}</strong> citas hoy</p>
+  <p><strong>{{ r.semana }}</strong> en los próximos siete días</p>
+  {% if perms.citas.change_cupon %}
+  <p><strong>{{ r.ausencias }} %</strong> no llegó en el último mes</p>
+  <p><strong>${{ r.ingresos|floatformat:"0g" }}</strong> atendidos en el último mes</p>
+  {% endif %}
+  <p class="resumen__acciones">
+    <a class="button" href="{% url 'admin:citas_agenda' %}">Abrir la agenda</a>
+    {% if perms.citas.add_cita %}<a class="button" href="{% url 'admin:citas_cita_add' %}">Dar una cita</a>{% endif %}
+  </p>
+</section>
+<table class="siguientes">
+  <caption>Lo que sigue</caption>
+  <tbody>
+  {% for cita in r.siguientes %}
+    <tr>
+      <td>{{ cita.inicio|date:"D j M, H:i" }}</td>
+      <td><a href="{% url 'admin:citas_cita_change' cita.pk %}">{{ cita.nombre }}</a></td>
+      <td>{{ cita.tratamiento }}</td><td>{{ cita.especialista }}</td>
+    </tr>
+  {% empty %}<tr><td>No hay citas pendientes.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{{ block.super }}
+{% endblock %}

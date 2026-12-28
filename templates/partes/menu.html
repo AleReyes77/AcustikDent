@@ -1,0 +1,20 @@
+{% load static %}
+<dialog class="menu" id="menu" aria-label="Menú">
+  <button class="menu__cerrar" type="button" data-cierra-menu>Cerrar</button>
+  <nav class="menu__lista" aria-label="Principal">
+    {% url 'clinica:inicio' as inicio %}
+    <a href="{{ inicio }}#visita" data-foto="{% static 'img/llegada-m.webp' %}">La visita</a>
+    <a href="{{ inicio }}#tratamientos" data-foto="{% static 'img/pieza-carillas-m.webp' %}">Tratamientos</a>
+    <a href="{{ inicio }}#laboratorio" data-foto="{% static 'img/mat-disilicato-m.webp' %}">Laboratorio</a>
+    <a href="{{ inicio }}#especialistas" data-foto="{% static 'img/esp-1-m.webp' %}">Especialistas</a>
+    <a href="{{ inicio }}#galeria" data-foto="{% static 'img/costillas-m.webp' %}">Galería</a>
+    <a href="{{ inicio }}#ubicacion" data-foto="{% static 'img/puerta-m.webp' %}">Ubicación</a>
+    <a href="{% url 'citas:reservar' %}" data-foto="{% static 'img/audifonos-m.webp' %}">Reservar cita</a>
+  </nav>
+  <div class="menu__foto" data-menu-foto aria-hidden="true"></div>
+  <div class="menu__pie">
+    <a href="{% url 'citas:buscar' %}">Ver o cambiar mi cita</a>
+    {% if user.is_authenticated %}<a href="{% url 'cuentas:inicio' %}">Mi cuenta</a>{% else %}<a href="{% url 'cuentas:entrar' %}">Entrar a mi cuenta</a>{% endif %}
+    <a href="tel:{{ clinica.telefono_enlace }}">{{ clinica.telefono }}</a>
+  </div>
+</dialog>

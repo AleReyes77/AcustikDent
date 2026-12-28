@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Ver o cambiar mi cita, Sordina{% endblock %}
+{% block contenido %}
+<section class="hoja" data-tinta="clara">
+  {% include "partes/fondo.html" with foto="puerta" corte="gota" primera=1 %}
+  <h1 class="hoja__titulo" data-callar><span class="linea">Busca tu cita</span></h1>
+  <p class="hoja__texto">El código tiene seis letras y números. Está en el correo que te mandamos.</p>
+  <form class="ficha" method="post">{% csrf_token %}
+    {% for error in form.non_field_errors %}<p class="error" role="alert">{{ error }}</p>{% endfor %}
+    <p class="campo"><label for="codigo">Código</label><input id="codigo" name="codigo" maxlength="6" required autocomplete="off" autocapitalize="characters" value="{{ form.codigo.value|default_if_none:'' }}">{% for error in form.codigo.errors %}<span class="error" role="alert">{{ error }}</span>{% endfor %}</p>
+    <p class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" required autocomplete="email" value="{{ form.correo.value|default_if_none:'' }}">{% for error in form.correo.errors %}<span class="error" role="alert">{{ error }}</span>{% endfor %}</p>
+    <p><button class="boton" type="submit">Ver mi cita</button></p>
+  </form>
+</section>
+{% endblock %}

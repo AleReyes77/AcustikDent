@@ -1,0 +1,31 @@
+{% load static %}
+<footer class="pie acto" id="pie" data-tinta="clara" data-cuerdas="linea">
+  {% include "partes/fondo.html" with foto="cuerdas" video="velas" corte="gota" sombra=".3 .3 .45 .35" %}
+  <div class="pie__datos">
+    <div>
+      <h2 class="pie__titulo">Escríbenos, sin prisa</h2>
+      <p><a href="tel:{{ clinica.telefono_enlace }}">{{ clinica.telefono }}</a></p>
+      <p><a href="mailto:{{ clinica.correo }}">{{ clinica.correo }}</a></p>
+      <p>{{ clinica.zona }}.<br>{{ clinica.referencia }}.</p>
+    </div>
+    <div>
+      <h2 class="pie__titulo">Abrimos</h2>
+      <p>Lunes a viernes, de 8:00 a 18:00.<br>Sábados, de 8:30 a 13:00.</p>
+    </div>
+    <nav aria-label="Enlaces del pie">
+      <h2 class="pie__titulo">Tu cita</h2>
+      <p><a href="{% url 'citas:reservar' %}">Reservar</a></p>
+      <p><a href="{% url 'citas:buscar' %}">Ver, cambiar o cancelar</a></p>
+      <p>{% if user.is_authenticated %}<a href="{% url 'cuentas:inicio' %}">Mi cuenta</a>{% else %}<a href="{% url 'cuentas:registro' %}">Crear una cuenta</a>{% endif %}</p>
+    </nav>
+    <div>
+      <h2 class="pie__titulo">Redes</h2>
+      {% for nombre, enlace in clinica.redes %}<p><a href="{{ enlace }}" rel="noopener" target="_blank">{{ nombre }}</a></p>{% endfor %}
+    </div>
+  </div>
+  <p class="pie__marca">{% include "partes/marca.html" %}<span class="oculto">Sordina</span></p>
+  <div class="pie__legal">
+    <p>{% if demo %}Sordina es una clínica inventada para mostrar este sitio: ni el equipo, ni las opiniones, ni el teléfono son reales.{% else %}© {% now "Y" %} Sordina{% endif %}</p>
+    <p><a href="{% url 'clinica:privacidad' %}">Tus datos</a> <a href="{% url 'clinica:creditos' %}">Fotos y créditos</a></p>
+  </div>
+</footer>

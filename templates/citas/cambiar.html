@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load fechas %}
+{% block titulo %}Cambiar la cita {{ cita.codigo }}{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="same-origin">{% endblock %}
+{% block contenido %}
+<section class="hoja" data-tinta="clara">
+  {% include "partes/fondo.html" with foto="curva" corte="gota" primera=1 %}
+  <h1 class="hoja__titulo" data-callar><span class="linea">Cambiar la hora</span></h1>
+  <p class="hoja__texto">Hoy tienes {{ cita.tratamiento.nombre|lower }} con {{ cita.especialista.nombre }} el {{ cita.inicio|date:"l j \d\e F" }} a las {{ cita.inicio|date:"H:i" }}. El precio no cambia.</p>
+  {% include "partes/mensajes.html" %}
+  <form class="ficha ficha--fila" method="get" data-envia-solo>
+    <p class="campo"><label for="fecha">Día nuevo</label><input id="fecha" type="date" name="fecha" value="{{ dia|date:'Y-m-d' }}" required></p>
+    <p><button class="boton boton--linea" type="submit">Ver horas</button></p>
+  </form>
+  {% if horas %}
+  <form class="ficha" method="post">{% csrf_token %}
+    <fieldset class="horas"><legend>Horas libres el {{ dia|date:"l j \d\e F" }}</legend><div class="horas__lista">{% for h in horas %}<label class="hora"><input type="radio" name="inicio" value="{{ h|momento }}" required><span>{{ h|date:"H:i" }}</span></label>{% endfor %}</div></fieldset>
+    <p><button class="boton" type="submit">Cambiar la hora</button> <a class="enlace" href="{{ cita.get_absolute_url }}">Dejarla como está</a></p>
+  </form>
+  {% else %}<p class="hoja__texto">Ese día no quedan horas con {{ cita.especialista.nombre }}. Prueba con otro.</p>{% endif %}
+</section>
+{% endblock %}

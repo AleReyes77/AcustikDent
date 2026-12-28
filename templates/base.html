@@ -1,0 +1,43 @@
+{% load static vite %}<!doctype html>
+<html lang="es" data-pagina="{% block pagina %}interior{% endblock %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block titulo %}Sordina, clínica dental en Managua{% endblock %}</title>
+<meta name="description" content="{% block descripcion %}Una cita por hora, audífonos con cancelación y motor eléctrico en lugar de turbina. Mira precios y horas libres, y reserva directo.{% endblock %}">
+<meta name="theme-color" content="#14120e">
+<link rel="canonical" href="{{ sitio }}{{ request.path }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_NI">
+<meta property="og:site_name" content="Sordina">
+<meta property="og:title" content="{% block og_titulo %}El dentista, sin el ruido{% endblock %}">
+<meta property="og:description" content="{% block og_descripcion %}Clínica dental en Managua. Una cita por hora y el volumen abajo.{% endblock %}">
+<meta property="og:url" content="{{ sitio }}{{ request.path }}">
+<meta property="og:image" content="{{ sitio }}{% static 'img/compartir.webp' %}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{% static 'img/icono.svg' %}" type="image/svg+xml">
+{% block robots %}{% endblock %}
+<script nonce="{{ csp_nonce }}">{
+  const r = document.documentElement, quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  r.classList.add("js", quieto ? "quieto" : "vivo");
+  try {
+    if (r.dataset.pagina === "inicio" && !quieto && !location.hash && !sessionStorage.getItem("sordina")) r.classList.add("abriendo");
+    sessionStorage.setItem("sordina", "1");
+  } catch {}
+}</script>
+{% vite_font "hepta-slab-latin-wght-normal.woff2" %}
+{% vite_font "instrument-sans-latin-standard-normal.woff2" %}
+{% vite "frontend/src/main.ts" %}
+{% block cabeza %}{% endblock %}
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+{% include "partes/cabecera.html" %}
+{% include "partes/menu.html" %}
+{% block telon %}{% endblock %}
+<main id="contenido" tabindex="-1">{% block contenido %}{% endblock %}</main>
+{% block pie %}{% include "partes/pie.html" %}{% endblock %}
+<div class="cursor" aria-hidden="true"><i></i><span></span></div>
+<script type="speculationrules" nonce="{{ csp_nonce }}">{"prefetch":[{"where":{"href_matches":["/tratamientos/*","/reservar/*"]},"eagerness":"moderate"}]}</script>
+</body>
+</html>

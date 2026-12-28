@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Tus datos, Sordina{% endblock %}
+{% block contenido %}
+<section class="hoja" data-tinta="clara">
+  {% include "partes/fondo.html" with foto="seda-negra" corte="gota" primera=1 %}
+  <h1 class="hoja__titulo" data-callar><span class="linea">Tus datos</span></h1>
+  <div class="prosa">
+    <h2>Qué guardamos</h2>
+    <p>Tu nombre, tu correo, tu teléfono, la nota que escribas y los datos de tus citas. Si creas una cuenta, también tu contraseña, cifrada de forma que nadie puede leerla.</p>
+    <h2>Para qué</h2>
+    <p>Para atender tu cita y avisarte si algo cambia. No mandamos publicidad ni vendemos ni prestamos tus datos.</p>
+    <h2>Quién más los ve</h2>
+    <p>Si pagas en línea, el cobro lo hace Stripe en su propia página. Los datos de tu tarjeta nunca pasan por la nuestra.</p>
+    <h2>Rastreo</h2>
+    <p>No hay. Este sitio no usa estadísticas de terceros ni publicidad. Solo pone dos cookies: una mantiene tu sesión abierta y la otra protege los formularios.</p>
+    <h2>Cómo los borras</h2>
+    <p>Desde tu cuenta, con «Borrar mi cuenta y mis datos». Si reservaste sin cuenta, escríbenos a <a href="mailto:{{ clinica.correo }}">{{ clinica.correo }}</a> con el código de tu cita.</p>
+    {% if demo %}<p><strong>Esta clínica es inventada.</strong> El sitio es una muestra: no escribas datos de salud reales.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

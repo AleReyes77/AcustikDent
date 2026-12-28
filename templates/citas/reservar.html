@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load l10n fechas %}
+{% block titulo %}Reservar cita en Sordina{% endblock %}
+{% block og_titulo %}Reservar cita en Sordina{% endblock %}
+{% block contenido %}
+<section class="hoja hoja--clara" data-tinta="oscura">
+  {% include "partes/fondo.html" with foto="seda-clara" corte="gota" primera=1 %}
+  <h1 class="hoja__titulo" data-callar><span class="linea">Elige tu hora</span></h1>
+  <p class="hoja__texto">No pagas nada para reservar. Puedes cambiar la hora o cancelar hasta {{ reglas.horas_para_cambiar }} horas antes, sin llamar a nadie.</p>
+  {% include "citas/_formulario.html" %}
+  <div class="solo-sin-js">
+    <form class="ficha" method="get" action="{% url 'citas:reservar' %}">
+      <p class="campo"><label for="s-tratamiento">Qué necesitas</label><select id="s-tratamiento" name="tratamiento">{% for t in tratamientos %}<option value="{{ t.slug }}"{% if t.slug == elegido %} selected{% endif %}>{{ t.nombre }}, ${{ t.precio|floatformat:"-2g" }}</option>{% endfor %}</select></p>
+      <p class="campo"><label for="s-especialista">Con quién</label><select id="s-especialista" name="especialista"><option value="">Quien esté libre</option>{% for e in especialistas %}<option value="{{ e.slug }}"{% if e.slug == con %} selected{% endif %}>{{ e.nombre }}</option>{% endfor %}</select></p>
+      <p class="campo"><label for="s-fecha">Día</label><input id="s-fecha" type="date" name="fecha" value="{{ dia|date:'Y-m-d' }}" required></p>
+      <p><button class="boton" type="submit">Ver horas libres</button></p>
+    </form>
+    {% if dia and not horas %}<p>Ese día no quedan horas. Prueba con otro.</p>{% endif %}
+    {% if horas %}
+    <form class="ficha" method="post" action="{% url 'citas:reservar' %}">
+      {% csrf_token %}<input type="hidden" name="envio" value="{{ envio }}"><input type="hidden" name="tratamiento" value="{{ elegido }}"><input type="hidden" name="especialista" value="{{ con }}">
+      {% for campo, errores in form.errors.items %}<p class="error" role="alert">{{ errores.0 }}</p>{% endfor %}
+      <p class="campo"><label for="s-inicio">Hora</label><select id="s-inicio" name="inicio">{% for h in horas %}<option value="{{ h|momento }}">{{ h|date:"H:i" }}</option>{% endfor %}</select></p>
+      <p class="campo"><label for="s-nombre">Tu nombre</label><input id="s-nombre" name="nombre" required value="{{ form.nombre.value|default_if_none:'' }}"></p>
+      <p class="campo"><label for="s-telefono">Teléfono</label><input id="s-telefono" name="telefono" type="tel" required value="{{ form.telefono.value|default_if_none:'' }}"></p>
+      <p class="campo"><label for="s-correo">Correo</label><input id="s-correo" name="correo" type="email" required value="{{ form.correo.value|default_if_none:'' }}"></p>
+      <p class="campo"><label for="s-nota">Algo que debamos saber (opcional)</label><input id="s-nota" name="nota" maxlength="300"></p>
+      <p class="campo"><label for="s-cupon">Cupón (opcional)</label><input id="s-cupon" name="cupon" maxlength="20" value="{{ form.cupon.value|default_if_none:'' }}"></p>
+      <p class="campo campo--acepto"><input id="s-acepto" name="acepto" type="checkbox" value="1" required><label for="s-acepto">Acepto que guarden estos datos para atender mi cita. <a href="{% url 'clinica:privacidad' %}">Qué hacen con ellos</a></label></p>
+      <p><button class="boton" type="submit">Reservar cita</button></p>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

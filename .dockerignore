@@ -1,0 +1,15 @@
+.git
+.github
+.vscode
+.env
+**/__pycache__
+**/.*_cache
+db.sqlite3*
+docs
+media
+node_modules
+static/dist
+staticfiles
+tests
+frontend/tests
+vista

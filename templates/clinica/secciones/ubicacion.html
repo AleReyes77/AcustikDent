@@ -1,0 +1,17 @@
+{% load static l10n %}
+<section class="acto acto--ubicacion" id="ubicacion" data-nombre="Ubicación" data-tinta="clara" data-cuerdas="nada" aria-labelledby="t-ubicacion">
+  {% include "partes/fondo.html" with foto="costillas" corte="seda" sombra=".5 .45 .3 .66" %}
+  <div class="ubicacion">
+    <div class="mapa" data-mapa="{% static 'mapa/calles.json' %}">
+      <canvas class="mapa__lienzo" tabindex="0" role="application" aria-label="Mapa de Los Robles, Managua. Muévelo con las flechas y acércalo con más y menos." data-cursor="Toca donde estás"></canvas>
+      <div class="mapa__zoom"><button type="button" data-zoom="1.5" aria-label="Acercar">+</button><button type="button" data-zoom="0.6667" aria-label="Alejar">−</button></div>
+      <p class="mapa__credito">Calles de <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a></p>
+    </div>
+    <div class="ubicacion__datos">
+      <h2 class="ubicacion__titulo" id="t-ubicacion" data-callar><span class="linea">Estamos en</span> <span class="linea">Los Robles</span></h2>
+      <p>{{ clinica.referencia }}. Hay lugar para tres carros.</p>
+      <p class="ubicacion__distancia" data-distancia aria-live="polite">Toca el mapa donde estás y te decimos a cuánto quedas.</p>
+      <p><a class="enlace" href="https://www.openstreetmap.org/directions?to={{ clinica.lat|unlocalize }}%2C{{ clinica.lon|unlocalize }}" rel="noopener" target="_blank">Cómo llegar</a></p>
+    </div>
+  </div>
+</section>

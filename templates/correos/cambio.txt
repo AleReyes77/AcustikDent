@@ -1,0 +1,11 @@
+{% autoescape off %}Hola, {{ cita.nombre }}:
+
+Tu cita {{ cita.codigo }} tiene hora nueva:
+
+{{ cita.inicio|date:"l j \d\e F" }}, a las {{ cita.inicio|date:"H:i" }}
+{{ cita.tratamiento.nombre }} con {{ cita.especialista.nombre }}
+
+{{ sitio }}{{ cita.get_absolute_url }}
+
+Sordina
+{% endautoescape %}

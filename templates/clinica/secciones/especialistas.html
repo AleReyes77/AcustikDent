@@ -1,0 +1,17 @@
+<section class="acto acto--especialistas" id="especialistas" data-nombre="Especialistas" data-tinta="clara" data-cuerdas="nada" aria-labelledby="t-especialistas">
+  {% include "partes/fondo.html" with foto="curva" corte="seda" sombra=".2 .2 .2 .4" %}
+  <div class="especialistas">
+    <h2 class="especialistas__titulo" id="t-especialistas" data-callar><span class="linea">Quién te va</span> <span class="linea">a atender</span></h2>
+    {% for e in especialistas %}
+    <article class="persona">
+      <div class="persona__marco" data-telar><img class="persona__foto" src="{{ e.imagen }}" alt="{{ e.nombre }}" loading="lazy" decoding="async"></div>
+      <div class="persona__datos">
+        <h3 class="persona__nombre">{{ e.nombre }}</h3>
+        <p class="persona__cargo">{{ e.cargo }}</p>
+        <blockquote class="persona__frase">{{ e.frase }}</blockquote>
+        <a class="enlace" href="{% url 'citas:reservar' %}?especialista={{ e.slug }}" data-reserva-con="{{ e.slug }}">Ver sus horas libres</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

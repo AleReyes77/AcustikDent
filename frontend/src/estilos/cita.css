@@ -1,0 +1,49 @@
+/* La agenda: un panel que también se estrecha hacia la derecha. */
+.cita {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 2.4rem 2.5rem; padding: 3.4rem clamp(1.2rem, 3.4vw, 3.6rem) 3.8rem;
+  background: color-mix(in srgb, var(--papel) 93%, transparent); color: var(--tinta);
+  clip-path: polygon(0 0, 100% 2.2rem, 100% calc(100% - 2.2rem), 0 100%);
+}
+.cita__que { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; }
+.cita__cuando { grid-column: 1 / 8; display: grid; grid-template-columns: 1.35fr 1fr; gap: 2rem; align-content: start; }
+.cita__datos { grid-column: 8 / -1; grid-row: 2 / span 2; display: grid; gap: 1.1rem; align-content: start; }
+.cita__resumen { grid-column: 1 / 8; display: grid; gap: 1rem; align-content: start; }
+.calendario__barra { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+.calendario__barra button { min-height: 2.75rem; padding: 0 0.3rem; font-weight: 560; text-decoration: underline; text-underline-offset: 0.25em; }
+.calendario__barra button:disabled { opacity: 0.35; cursor: default; text-decoration: none; }
+.calendario__mes { white-space: nowrap; font: 600 1.2rem / 1.2 "Hepta Slab Variable", serif; text-align: center; }
+.calendario__semana, .calendario__dias { display: grid; grid-template-columns: repeat(7, 1fr); }
+.calendario__semana span { text-align: center; font-size: 0.95rem; opacity: 0.78; padding: 0.3rem 0; }
+.calendario__dias { min-height: 16.8rem; align-content: start; }
+.dia { min-height: 2.8rem; font: 100 1.35rem / 1 "Hepta Slab Variable", serif; font-variant-numeric: tabular-nums; position: relative; z-index: 0; transition: color 0.3s; }
+.dia::before { content: ""; position: absolute; inset: 0.1rem; z-index: -1; background: var(--laton); clip-path: polygon(0 50%, 100% 50%, 100% 50%, 0 50%); transition: clip-path 0.5s var(--sale); }
+.dia:not(:disabled):hover::before, .dia[aria-pressed="true"]::before { clip-path: var(--cuna); }
+.dia[aria-pressed="true"] { color: var(--papel); }
+.dia[aria-pressed="true"]::before { background: var(--tinta); clip-path: var(--lleno); }
+.dia:disabled { opacity: 0.4; cursor: default; }
+.dia[data-peso="1"] { font-weight: 300; } .dia[data-peso="2"] { font-weight: 560; } .dia[data-peso="3"] { font-weight: 860; }
+.dia:focus-visible { outline-offset: -2px; }
+.calendario__pista { margin-top: 0.8rem; font-size: 0.95rem; opacity: 0.85; }
+.horas { min-width: 0; }
+.horas legend { margin-bottom: 0.9rem; padding: 0; font: 600 var(--t1) / 1.2 "Hepta Slab Variable", serif; }
+.horas__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: 0.45rem; max-height: 19rem; overflow: auto; padding: 2px; }
+.hora { position: relative; display: block; cursor: pointer; }
+.hora input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; }
+.hora span { display: grid; place-items: center; min-height: 2.75rem; background: color-mix(in srgb, currentColor 9%, transparent); font-weight: 560; font-variant-numeric: tabular-nums; transition: background-color 0.3s, color 0.3s, clip-path 0.5s var(--sale); clip-path: var(--cuna); }
+.hora:hover span { background: var(--laton); clip-path: var(--lleno); }
+.hora input:checked + span { background: var(--tinta); color: var(--papel); clip-path: var(--lleno); }
+.hora input:focus-visible + span { outline: 3px solid var(--corcho); outline-offset: -3px; clip-path: var(--lleno); }
+.resumen__frase { font: 400 var(--t2) / 1.25 "Hepta Slab Variable", serif; letter-spacing: -0.02em; max-width: 24em; }
+.resumen__precio { display: grid; gap: 0.25rem; max-width: 26rem; }
+.resumen__precio div { display: flex; justify-content: space-between; gap: 1rem; }
+.resumen__precio dd { font-variant-numeric: tabular-nums; font-weight: 560; }
+.resumen__precio .total { font-size: var(--t2); font-family: "Hepta Slab Variable", serif; margin-top: 0.3rem; }
+.resumen__precio .total dd { font-weight: 800; }
+.cita .boton { background: var(--tinta); color: var(--papel); justify-self: start; }
+.cita .boton:hover, .cita .boton:focus-visible { background: var(--corcho); }
+.cita .boton:focus-visible { outline-color: var(--papel); }
+@media (max-width: 1100px) { .cita__cuando { grid-template-columns: 1fr; } }
+@media (max-width: 800px) {
+  .cita { display: flex; flex-direction: column; gap: 2rem; margin-inline: calc(var(--borde) * -0.5); padding: 2.6rem 1.1rem 3rem; clip-path: polygon(0 0, 100% 1.1rem, 100% calc(100% - 1.1rem), 0 100%); }
+  .cita__que { grid-template-columns: 1fr; }
+}

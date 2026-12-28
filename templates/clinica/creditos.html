@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load static %}
+{% block titulo %}Fotos y créditos, Sordina{% endblock %}
+{% block contenido %}
+<section class="hoja" data-tinta="clara">
+  {% include "partes/fondo.html" with foto="cuerdas" corte="gota" primera=1 %}
+  <h1 class="hoja__titulo" data-callar><span class="linea">Quién tomó</span> <span class="linea">las fotos</span></h1>
+  <p class="hoja__texto">Todas las fotos y los videos de este sitio son reales y de licencia libre. Las personas que aparecen son modelos: no trabajan en Sordina ni son sus pacientes.</p>
+  <ul class="creditos">{% for f in fotos %}<li><a href="https://unsplash.com/photos/{{ f.id }}" rel="noopener" target="_blank"><img src="{% get_static_prefix %}img/{{ f.imagen }}" alt="" loading="lazy"><span>{{ f.autor }}</span></a></li>{% endfor %}</ul>
+  <h2 class="hoja__sub">Videos</h2>
+  <ul class="creditos creditos--texto">{% for v in videos %}<li><a href="https://coverr.co/videos/{{ v.slug }}" rel="noopener" target="_blank">{{ v.titulo }}</a></li>{% endfor %}</ul>
+  <h2 class="hoja__sub">Lo demás</h2>
+  <p class="hoja__texto">Las calles del mapa son de los <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">colaboradores de OpenStreetMap</a>, con licencia ODbL. Las letras son Hepta Slab, de Mike LaGattuta, e Instrument Sans, de Rodrigo Fuenzalida y Jordan Egstad, con licencia SIL Open Font.</p>
+</section>
+{% endblock %}

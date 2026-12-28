@@ -1,0 +1,19 @@
+<section class="acto acto--galeria" id="galeria" data-nombre="Galería" data-tinta="clara" data-cuerdas="nada" aria-labelledby="t-galeria">
+  <div class="acto__foro galeria">
+    {% include "partes/fondo.html" with foto="puerta" corte="espuma" sombra="0 0 0 0" %}
+    <h2 class="galeria__titulo" id="t-galeria" data-callar><span class="linea">Pasa,</span> <span class="linea">está abierto</span></h2>
+    <div class="muro" data-muro data-cursor="Arrastra">
+      <ul class="muro__rueda" data-rueda>
+        {% for m in galeria %}
+        <li class="cuadro"><button type="button" data-cuadro="{{ forloop.counter0 }}" data-grande="{{ m.imagen }}"{% if m.video %} data-video="{{ m.video }}"{% endif %}><img src="{{ m.imagen_chica }}" alt="{{ m.titulo }}" loading="lazy" decoding="async" draggable="false">{% if m.video %}<span class="cuadro__video">Video</span>{% endif %}</button></li>
+        {% endfor %}
+      </ul>
+      <p class="galeria__pie" data-al-frente aria-hidden="true"></p>
+    </div>
+  </div>
+  <dialog class="visor" data-visor aria-label="Foto ampliada">
+    <button class="visor__cerrar" type="button" data-visor-cerrar>Cerrar</button>
+    <figure class="visor__figura"><div class="visor__medio" data-visor-medio></div><figcaption data-visor-texto></figcaption></figure>
+    <div class="visor__pasos"><button type="button" data-visor-paso="-1">Anterior</button><button type="button" data-visor-paso="1">Siguiente</button></div>
+  </dialog>
+</section>

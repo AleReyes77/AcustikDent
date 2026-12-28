@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar, Sordina{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block contenido %}
+<section class="hoja" data-tinta="clara">
+  {% include "partes/fondo.html" with foto="sofa" corte="gota" primera=1 %}
+  <h1 class="hoja__titulo" data-callar><span class="linea">Entra a tu cuenta</span></h1>
+  <p class="hoja__texto">Aquí están tus citas. Si solo quieres ver una, <a href="{% url 'citas:buscar' %}">búscala con su código</a>.</p>
+  {% include "partes/mensajes.html" %}
+  <form class="ficha" method="post">{% csrf_token %}{% include "cuentas/_campos.html" %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <p><button class="boton" type="submit">Entrar</button> <a class="enlace" href="{% url 'cuentas:registro' %}">Crear una cuenta</a> <a class="enlace" href="{% url 'cuentas:recuperar' %}">Olvidé la contraseña</a></p>
+  </form>
+</section>
+{% endblock %}

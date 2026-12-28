@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Cita {{ cita.codigo }} en Sordina{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="same-origin">{% endblock %}
+{% block contenido %}
+<section class="hoja{% if nueva %} hoja--nueva{% endif %}" data-tinta="clara">
+  {% include "partes/fondo.html" with foto="sala" corte="gota" primera=1 %}
+  <h1 class="hoja__titulo" data-callar>{% if cita.estado == "cancelada" %}<span class="linea">Cita cancelada</span>{% elif nueva %}<span class="linea">Listo.</span> <span class="linea">Te esperamos.</span>{% else %}<span class="linea">Tu cita</span>{% endif %}</h1>
+  {% include "partes/mensajes.html" %}
+  <div class="boleto">
+    <p class="boleto__cuando"><span class="boleto__dia">{{ cita.inicio|date:"l j \d\e F" }}</span> <span class="boleto__hora">{{ cita.inicio|date:"H:i" }}</span></p>
+    <dl class="datos">
+      <div><dt>Tratamiento</dt><dd>{{ cita.tratamiento.nombre }}</dd></div>
+      <div><dt>Con</dt><dd>{{ cita.especialista.nombre }}</dd></div>
+      <div><dt>Termina</dt><dd>{{ cita.fin|date:"H:i" }}</dd></div>
+      <div><dt>Dónde</dt><dd>{{ clinica.zona }}. {{ clinica.referencia }}.</dd></div>
+      <div><dt>Código</dt><dd class="boleto__codigo">{{ cita.codigo }}</dd></div>
+      <div><dt>Total</dt><dd>${{ cita.total|floatformat:"-2g" }}{% if cita.descuento %} (ya con ${{ cita.descuento|floatformat:"-2g" }} de descuento){% endif %}{% if cita.pagado %}. Pagaste ${{ cita.pagado|floatformat:"-2g" }}; quedan ${{ cita.saldo|floatformat:"-2g" }}.{% else %}. Se paga en la clínica.{% endif %}</dd></div>
+    </dl>
+    {% if cita.estado == "confirmada" %}
+    <div class="boleto__acciones">
+      <a class="boton" href="{% url 'citas:ics' cita.clave %}">Guardar en mi calendario</a>
+      {% if puede_pagar %}<form method="post" action="{% url 'citas:pagar' cita.clave %}">{% csrf_token %}<button class="boton boton--linea" type="submit">Pagar anticipo de ${{ cita.anticipo|floatformat:"-2g" }}</button></form>{% endif %}
+      {% if cita.se_puede_cambiar %}
+      <a class="enlace" href="{% url 'citas:cambiar' cita.clave %}">Cambiar la hora</a>
+      <form method="post" action="{% url 'citas:cancelar' cita.clave %}" data-confirma="¿Cancelar la cita? La hora queda libre para otra persona.">{% csrf_token %}<button class="enlace" type="submit">Cancelar la cita</button></form>
+      {% else %}<p>Faltan menos de {{ reglas.horas_para_cambiar }} horas. Para cambiarla, llámanos al <a href="tel:{{ clinica.telefono_enlace }}">{{ clinica.telefono }}</a>.</p>{% endif %}
+    </div>
+    {% if nueva %}<p class="boleto__nota">Mandamos los datos a {{ cita.correo }}. Este enlace es solo tuyo: guárdalo para cambiar o cancelar.</p>{% endif %}
+    {% else %}<p><a class="boton" href="{% url 'citas:reservar' %}?tratamiento={{ cita.tratamiento.slug }}">Reservar otra cita</a></p>{% endif %}
+  </div>
+</section>
+{% endblock %}
