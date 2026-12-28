@@ -3,14 +3,14 @@
     <h2 class="oculto" id="t-visita">Cómo es una visita</h2>
     <ol class="visita__momentos">
       <li class="momento" data-db="42">
-        {% include "partes/fondo.html" with foto="llegada" corte="gota" sombra=".25 0 .7 .1" %}
+        {% include "partes/fondo.html" with foto="recibe" video="recibe" corte="gota" foco="fin" sombra=".38 0 .5 .04" %}
         <h3 class="momento__titulo"><span class="linea">Llegas y nadie</span> <span class="linea">te grita un número.</span></h3>
-        <p class="momento__texto">Damos una cita por hora. La sala es para ti y para quien te acompañe.</p>
+        <p class="momento__texto">Damos una cita por hora. Quien te va a atender sale a recibirte y te lleva al sillón.</p>
       </li>
       <li class="momento" data-db="50">
-        {% include "partes/fondo.html" with foto="escucha" hondo=".04" corte="listones" foco="der" sombra=".55 0 .45 .32" %}
+        {% include "partes/fondo.html" with foto="radiografia" video="radiografia" corte="listones" foco="der" sombra=".5 0 .5 .04" %}
         <h3 class="momento__titulo"><span class="linea">Primero</span> <span class="linea">te escuchamos.</span></h3>
-        <p class="momento__texto">Quince minutos sentados y sin instrumentos en la mano. Nos cuentas qué te duele, qué te da miedo y cuánto quieres gastar.</p>
+        <p class="momento__texto">Quince minutos sentados y sin instrumentos en la mano. Miramos juntos la radiografía y nos cuentas qué te duele, qué te da miedo y cuánto quieres gastar.</p>
       </li>
       <li class="momento" data-db="25">
         {% include "partes/fondo.html" with foto="audifonos" video="audifonos" corte="gota" sombra=".4 0 .4 .2" %}
@@ -18,12 +18,12 @@
         <p class="momento__texto">Audífonos con cancelación y la música que tú elijas. Acordamos una seña: si levantas la mano, paramos.</p>
       </li>
       <li class="momento" data-db="30">
-        {% include "partes/fondo.html" with foto="trabajo" hondo=".06" corte="costillas" foco="der" sombra=".6 0 .4 .1" %}
+        {% include "partes/fondo.html" with foto="equipo" video="equipo" otra="trabajo" corte="costillas" foco="der" sombra=".6 0 .5 .05" %}
         <h3 class="momento__titulo"><span class="linea">Y trabajamos</span> <span class="linea">despacio.</span></h3>
         <p class="momento__texto">Motor eléctrico en lugar de turbina: gira más lento y casi no silba. Te avisamos antes de cada cosa.</p>
       </li>
       <li class="momento" data-db="60">
-        {% include "partes/fondo.html" with foto="salida-2" otra="salida" hondo=".07" corte="pan-de-oro" foco="der" sombra=".45 0 .4 .05" %}
+        {% include "partes/fondo.html" with foto="despedida" hondo=".05" corte="pan-de-oro" foco="medio" sombra=".5 0 .5 .06" %}
         <h3 class="momento__titulo"><span class="linea">Sales</span> <span class="linea">hablando.</span></h3>
         <p class="momento__texto">Con un té tibio, el precio que te dijimos y un teléfono que contesta una persona.</p>
       </li>

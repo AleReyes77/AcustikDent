@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{% block titulo %}Sordina, clínica dental en Managua{% endblock %}</title>
+<title>{% block titulo %}AcustikDent, clínica dental en Managua{% endblock %}</title>
 <meta name="description" content="{% block descripcion %}Una cita por hora, audífonos con cancelación y motor eléctrico en lugar de turbina. Mira precios y horas libres, y reserva directo.{% endblock %}">
 <meta name="theme-color" content="#14120e">
 <link rel="canonical" href="{{ sitio }}{{ request.path }}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_NI">
-<meta property="og:site_name" content="Sordina">
+<meta property="og:site_name" content="AcustikDent">
 <meta property="og:title" content="{% block og_titulo %}El dentista, sin el ruido{% endblock %}">
 <meta property="og:description" content="{% block og_descripcion %}Clínica dental en Managua. Una cita por hora y el volumen abajo.{% endblock %}">
 <meta property="og:url" content="{{ sitio }}{{ request.path }}">
@@ -21,8 +21,8 @@
   const r = document.documentElement, quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   r.classList.add("js", quieto ? "quieto" : "vivo");
   try {
-    if (r.dataset.pagina === "inicio" && !quieto && !location.hash && !sessionStorage.getItem("sordina")) r.classList.add("abriendo");
-    sessionStorage.setItem("sordina", "1");
+    if (r.dataset.pagina === "inicio" && !quieto && !location.hash && !sessionStorage.getItem("acustikdent")) r.classList.add("abriendo");
+    sessionStorage.setItem("acustikdent", "1");
   } catch {}
 }</script>
 {% vite_font "hepta-slab-latin-wght-normal.woff2" %}

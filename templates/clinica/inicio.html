@@ -1,12 +1,12 @@
 {% extends "base.html" %}{% load static l10n %}
 {% block pagina %}inicio{% endblock %}
 {% block cabeza %}
-<script type="application/ld+json" nonce="{{ csp_nonce }}">{"@context":"https://schema.org","@type":"Dentist","name":"Sordina","url":"{{ sitio }}/","image":"{{ sitio }}{% static 'img/compartir.webp' %}","telephone":"{{ clinica.telefono }}","priceRange":"$$","address":{"@type":"PostalAddress","addressLocality":"Managua","addressCountry":"NI","streetAddress":"Los Robles"},"geo":{"@type":"GeoCoordinates","latitude":{{ clinica.lat|unlocalize }},"longitude":{{ clinica.lon|unlocalize }}},"openingHours":["Mo-Fr 08:00-18:00","Sa 08:30-13:00"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Tratamientos","itemListElement":[{% for t in tratamientos %}{"@type":"Offer","price":"{{ t.precio|unlocalize }}","priceCurrency":"USD","itemOffered":{"@type":"MedicalProcedure","name":"{{ t.nombre|escapejs }}","url":"{{ sitio }}{{ t.get_absolute_url }}"}}{% if not forloop.last %},{% endif %}{% endfor %}]}}</script>
+<script type="application/ld+json" nonce="{{ csp_nonce }}">{"@context":"https://schema.org","@type":"Dentist","name":"AcustikDent","url":"{{ sitio }}/","image":"{{ sitio }}{% static 'img/compartir.webp' %}","telephone":"{{ clinica.telefono }}","priceRange":"$$","address":{"@type":"PostalAddress","addressLocality":"Managua","addressCountry":"NI","streetAddress":"Los Robles"},"geo":{"@type":"GeoCoordinates","latitude":{{ clinica.lat|unlocalize }},"longitude":{{ clinica.lon|unlocalize }}},"openingHours":["Mo-Fr 08:00-18:00","Sa 08:30-13:00"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Tratamientos","itemListElement":[{% for t in tratamientos %}{"@type":"Offer","price":"{{ t.precio|unlocalize }}","priceCurrency":"USD","itemOffered":{"@type":"MedicalProcedure","name":"{{ t.nombre|escapejs }}","url":"{{ sitio }}{{ t.get_absolute_url }}"}}{% if not forloop.last %},{% endif %}{% endfor %}]}}</script>
 {% endblock %}
 {% block telon %}
 <div class="abertura" aria-hidden="true"><p class="abertura__numero" data-abertura>100</p><p class="abertura__texto">Bajando el volumen</p></div>
 <canvas class="lienzo" data-lienzo aria-hidden="true"
-  data-oro="{% static 'img/pan-de-oro.webp' %}" data-agua="{% static 'video/agua.mp4' %}" data-agua-foto="{% static 'video/agua.webp' %}"
+  data-oro="{% static 'img/pan-de-oro.webp' %}"
   data-mascaras="{% static 'img/mascara-gota.webp' %} {% static 'img/mascara-listones.webp' %} {% static 'img/mascara-arena.webp' %} {% static 'img/mascara-pan-de-oro.webp' %} {% static 'img/mascara-espuma.webp' %} {% static 'img/mascara-seda-negra.webp' %} {% static 'img/mascara-costillas.webp' %}"></canvas>
 <div class="fader solo-vivo" aria-hidden="true" data-fader><span class="fader__cuna"></span><span class="fader__mando" data-fader-mando></span><span class="fader__texto" data-fader-texto></span></div>
 {% endblock %}

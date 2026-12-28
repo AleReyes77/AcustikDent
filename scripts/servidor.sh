@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Prepara lo que falte y enciende Sordina. Sirve en Linux, macOS y WSL.
+# Prepara lo que falte y enciende AcustikDent. Sirve en Linux, macOS y WSL.
 # Con «vista» no enciende nada: guarda una copia del sitio para Go Live.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 puerto="${PORT:-5590}"
-venv="${SORDINA_VENV:-$HOME/.venvs/sordina}"
+venv="${ACUSTIKDENT_VENV:-$HOME/.venvs/acustikdent}"
 
 if [ ! -x "$venv/bin/python" ]; then
   echo "Creando el entorno de Python en $venv"
@@ -23,5 +23,5 @@ export DJANGO_SETTINGS_MODULE="${DJANGO_SETTINGS_MODULE:-config.settings.dev}"
 "$venv/bin/python" manage.py migrate --verbosity 0
 "$venv/bin/python" manage.py poblar --demo
 if [ "${1:-}" = "vista" ]; then exec "$venv/bin/python" manage.py vista; fi
-echo "Sordina lista en http://localhost:$puerto"
+echo "AcustikDent lista en http://localhost:$puerto"
 exec "$venv/bin/python" manage.py runserver "0.0.0.0:$puerto"

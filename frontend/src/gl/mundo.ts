@@ -122,9 +122,9 @@ export async function crearMundo(lienzo: HTMLCanvasElement): Promise<Mundo | nul
   );
   escena.add(piezas.grupo);
 
-  const poner = (lado: "A" | "B", toma: Toma, medio: Medio, tiempo: number): void => {
+  const poner = (lado: "A" | "B", toma: Toma, medio: Medio): void => {
     u[`t${lado}`].value = medio.textura;
-    encuadre(u[`e${lado}`].value, medio.ancho, medio.alto, camara.aspect, medio.video ? [0.5, 0.5] : toma.foco);
+    encuadre(u[`e${lado}`].value, medio.ancho, medio.alto, camara.aspect, toma.foco);
     if (camara.aspect > 1.15) u[`e${lado}`].value.z -= toma.corre * u[`e${lado}`].value.x;
     const [x, y, abajo, w] = toma.sombra;
     let z = abajo;
@@ -139,10 +139,10 @@ export async function crearMundo(lienzo: HTMLCanvasElement): Promise<Mundo | nul
     if (toma.otra) {
       const segunda = medios.pedir(toma.otra);
       if (segunda.lista) {
-        // Dos fotos del mismo instante que se relevan: la risa sigue. Con el volumen alto, más seguido.
-        const vuelta = 3.4 - 1.9 * estado.fuerza;
-        const t = (tiempo % (vuelta * 2)) / vuelta;
-        mezcla = t < 1 ? clamp((t - 0.72) / 0.28) : 1 - clamp((t - 1.72) / 0.28);
+        // Dos fotos que se relevan. Con el volumen alto, más seguido.
+        const t = relevo % 2;
+        const k = t < 1 ? clamp((t - 0.78) / 0.22) : 1 - clamp((t - 1.78) / 0.22);
+        mezcla = k * k * (3 - 2 * k);
         u[`t${lado}2`].value = segunda.textura;
       }
     }
@@ -160,6 +160,7 @@ export async function crearMundo(lienzo: HTMLCanvasElement): Promise<Mundo | nul
   let cuadros = 0;
   let fluidos = 0;
   let paciencia = 4;
+  let relevo = 0;
   let corridos = "";
   const reloj = performance.now();
 
@@ -169,6 +170,7 @@ export async function crearMundo(lienzo: HTMLCanvasElement): Promise<Mundo | nul
     ultimo = ahora;
     const dt = Math.min(bruto, 0.05);
     const tiempo = (ahora - reloj) / 1000;
+    relevo += dt / (5.6 - 2.2 * estado.fuerza);
 
     /*
      * Si el equipo no llega a 50 cuadros por segundo, baja la nitidez antes que la fluidez. Cuando vuelve
@@ -206,9 +208,9 @@ export async function crearMundo(lienzo: HTMLCanvasElement): Promise<Mundo | nul
     if (!medioB.lista) p = 0;
     if (p >= 1) p = 0; // terminado el corte, la toma nueva pasa a ser la única
     const unica = p === 0 ? (medioB.lista ? b : a) : a;
-    if (unica === b ? medioB.lista : medioA.lista) poner("A", p === 0 ? unica : a, unica === b && p === 0 ? medioB : medioA, tiempo);
+    if (unica === b ? medioB.lista : medioA.lista) poner("A", p === 0 ? unica : a, unica === b && p === 0 ? medioB : medioA);
     if (p > 0) {
-      poner("B", b, medioB, tiempo);
+      poner("B", b, medioB);
       const corte = CORTES[b.corte];
       u.uForma.value.fromArray(corte.forma);
       u.uTela.value.fromArray(corte.tela);
@@ -220,7 +222,6 @@ export async function crearMundo(lienzo: HTMLCanvasElement): Promise<Mundo | nul
 
     /* Lo que hay que tener abierto y lo que hay que correr. */
     const vistas = new Set([b.video, a.video].filter(Boolean));
-    if (n === 0) vistas.add(lienzo.dataset.agua!);
     const clave = [...vistas].sort().join();
     if (clave !== corridos) {
       corridos = clave;
@@ -228,25 +229,10 @@ export async function crearMundo(lienzo: HTMLCanvasElement): Promise<Mundo | nul
     }
     if (cuadros === 0) {
       const usadas = new Set([a, b, ...cerca].flatMap((t) => [t.video || t.foto, t.otra]));
-      if (n < 3) usadas.add(lienzo.dataset.agua!);
-      else [u.uEncima.value, u.tEncima.value] = [0, oro];
       medios.soltarMenos(usadas);
     }
 
-    /* El agua cae sobre la portada: es un video real, sumado como luz. */
     const enPortada = clamp(1 - y / (altoPortada * 0.75));
-    if (enPortada > 0 && tiempo > 0.6) {
-      const agua = medios.pedir(lienzo.dataset.aguaFoto!, lienzo.dataset.agua);
-      if (agua.video) {
-        u.tEncima.value = agua.textura;
-        encuadre(u.eEncima.value, agua.ancho, agua.alto, camara.aspect, [0.5, 0.5]);
-        u.uEncima.value = damp(u.uEncima.value, 0.62 * enPortada, 2, dt);
-      }
-    } else {
-      u.uEncima.value = damp(u.uEncima.value, 0, 6, dt);
-      if (u.uEncima.value < 0.004) [u.uEncima.value, u.tEncima.value] = [0, oro];
-    }
-
     /* Cuerdas: arpa al principio, túnel al cambiar de sección, línea al final. */
     const seccion = (p > 0.5 || p === 0 ? b : a).acto;
     let forma = (seccion.dataset.cuerdas ?? "nada") as Forma | "nada";

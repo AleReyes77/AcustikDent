@@ -10,7 +10,7 @@ RUN npm run build
 # El sitio: Django con Gunicorn.
 FROM python:3.14-slim AS sitio
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 DJANGO_SETTINGS_MODULE=config.settings.prod
-RUN useradd --system --create-home sordina
+RUN useradd --system --create-home acustikdent
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
@@ -19,8 +19,8 @@ COPY --from=interfaz /app/static/dist static/dist
 # Valores de relleno: collectstatic necesita la configuración, no la base de datos.
 RUN SECRET_KEY=construccion ALLOWED_HOSTS=localhost DATABASE_URL=sqlite:///:memory: \
     python manage.py collectstatic --noinput \
-    && mkdir media && chown sordina media
-USER sordina
+    && mkdir media && chown acustikdent media
+USER acustikdent
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=4s --start-period=20s CMD ["python", "scripts/salud.py"]
 CMD ["gunicorn", "config.wsgi", "--bind=0.0.0.0:8000", "--workers=3", "--threads=4", "--access-logfile=-"]

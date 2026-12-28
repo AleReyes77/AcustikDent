@@ -329,7 +329,7 @@ export function opiniones(): void {
 export function pie(): void {
   const letras = $$(".pie__marca .marca b");
   if (!letras.length) return;
-  const pesos = [900, 760, 610, 450, 310, 190, 90];
+  const pesos = [900, 820, 740, 660, 580, 500, 420, 340, 250, 170, 90];
   gsap.fromTo(letras, { fontWeight: 900, yPercent: 60, opacity: 0 }, { modifiers: porEscalones, fontWeight: (n: number) => pesos[n] ?? 90, yPercent: 0, opacity: 1, ease: "none", stagger: 0.09, scrollTrigger: { trigger: "#pie", start: "top 55%", end: "bottom bottom", scrub: 0.5 } });
   gsap.from(".pie__datos > *", { opacity: 0, y: 70, ease: "none", stagger: 0.12, scrollTrigger: { trigger: "#pie", start: "top 80%", end: "top 25%", scrub: 0.4 } });
 }

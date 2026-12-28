@@ -218,17 +218,19 @@ COMODIDADES: list[dict[str, Any]] = [
 
 GALERIA: list[dict[str, Any]] = [
     {"titulo": "La sala, a las ocho de la mañana", "base": "llegada"},
+    {"titulo": "La bienvenida en la cabina uno", "base": "recibe", "video_base": "recibe"},
+    {"titulo": "Quince minutos de charla antes de empezar", "base": "escucha"},
     {"titulo": "Piano en vivo los viernes", "base": "piano-foto", "video_base": "piano"},
+    {"titulo": "Con espejo, para que veas cada paso", "base": "espejo", "video_base": "espejo"},
     {"titulo": "Porcelana recién pulida", "base": "mat-feldespato"},
-    {"titulo": "Las costillas de latón de la entrada", "base": "costillas"},
+    {"titulo": "Blanqueamiento con los lentes puestos", "base": "lampara"},
     {"titulo": "La cabina uno, antes de abrir", "base": "cabina"},
-    {"titulo": "El pasillo de madera", "base": "madera"},
-    {"titulo": "Té para la salida", "base": "taza-foto", "video_base": "taza"},
-    {"titulo": "Cuencos de bronce en la sala", "base": "cuencos"},
-    {"titulo": "Un modelo listo para revisar", "base": "modelo"},
-    {"titulo": "Lavanda del patio", "base": "lavanda"},
-    {"titulo": "El fieltro que nos dio la idea", "base": "fieltro"},
+    {"titulo": "Cuatro manos y la guía en 3D", "base": "revision"},
+    {"titulo": "Las costillas de latón de la entrada", "base": "costillas"},
+    {"titulo": "Ultrasonido suave, sin prisa", "base": "trabajo"},
     {"titulo": "Pulido final en el taller", "base": "taller"},
+    {"titulo": "Dos personas por paciente", "base": "equipo", "video_base": "equipo"},
+    {"titulo": "Té para la salida", "base": "taza-foto", "video_base": "taza"},
 ]
 
 OPINIONES: list[dict[str, Any]] = [

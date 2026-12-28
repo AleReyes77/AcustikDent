@@ -3,21 +3,21 @@
 asgiref==3.14.0
     # via django
 dj-database-url==3.2.0
-    # via sordina (pyproject.toml)
+    # via acustikdent (pyproject.toml)
 django==6.1.4
     # via
-    #   sordina (pyproject.toml)
+    #   acustikdent (pyproject.toml)
     #   dj-database-url
 gunicorn==27.0.1
-    # via sordina (pyproject.toml)
+    # via acustikdent (pyproject.toml)
 pillow==13.0.0
-    # via sordina (pyproject.toml)
+    # via acustikdent (pyproject.toml)
 psycopg==3.3.11
-    # via sordina (pyproject.toml)
+    # via acustikdent (pyproject.toml)
 psycopg-binary==3.3.11 ; implementation_name != 'pypy'
     # via psycopg
 redis==8.2.1
-    # via sordina (pyproject.toml)
+    # via acustikdent (pyproject.toml)
 sqlparse==0.6.1
     # via django
 tzdata==2026.6 ; sys_platform == 'win32'
@@ -25,4 +25,4 @@ tzdata==2026.6 ; sys_platform == 'win32'
     #   django
     #   psycopg
 whitenoise==6.12.0
-    # via sordina (pyproject.toml)
+    # via acustikdent (pyproject.toml)

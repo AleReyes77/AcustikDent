@@ -84,6 +84,12 @@ class Tratamiento(ConFoto, Ordenado):
         return [paso.strip() for paso in self.pasos.splitlines() if paso.strip()]
 
     @property
+    def atencion(self) -> str:
+        """La foto de alguien recibiendo este tratamiento. Va en pareja con la de la pieza."""
+        pieza = self.base.removeprefix("pieza-")
+        return static(f"img/atencion-{pieza}.webp") if pieza != self.base else ""
+
+    @property
     def relieve(self) -> str:
         return "" if self.foto or not self.base else static(f"img/{self.base}-relieve.webp")
 

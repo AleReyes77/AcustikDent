@@ -1,8 +1,8 @@
-# Sordina
+# AcustikDent
 
 **La clínica dental que baja el volumen.** Sitio, agenda y panel de una clínica dental en Managua. El dentista suena a taladro; aquí todo empieza fuerte y se va callando: las letras adelgazan, las fotos se asientan, los decibeles bajan. Pero nada se queda quieto.
 
-![La portada: una mujer ríe con el pelo al viento detrás de cuerdas doradas que vibran, y el título «El dentista, sin el ruido.»](docs/portada.webp)
+![La portada: una dentista atiende a un paciente que sonríe con la boca abierta, detrás de cuerdas doradas que vibran, y el título «El dentista, sin el ruido.»](docs/portada.webp)
 
 > La clínica es inventada: el equipo, las opiniones, los precios y el teléfono son de muestra, y el sitio lo dice. Las fotos y los videos son reales, de autores acreditados en `/creditos/`.
 
@@ -12,7 +12,7 @@
 | --- | --- |
 | El sitio completo | `npm start`, o **F5** en VS Code. Abre `http://localhost:5590` |
 | Una copia sin servidor | `npm run vista` y después **Go Live**. Abre `http://127.0.0.1:5595` |
-| Entrar al panel | `~/.venvs/sordina/bin/python manage.py createsuperuser` (en Windows, dentro de WSL) y luego `/admin/` |
+| Entrar al panel | `~/.venvs/acustikdent/bin/python manage.py createsuperuser` (en Windows, dentro de WSL) y luego `/admin/` |
 | Producción | Copia `.env.example` como `.env`, complétalo y ejecuta `docker compose up --build` |
 
 `npm start` prepara lo que falte: dependencias, interfaz, base de datos y contenido. Necesita Node 24 y Python 3.14. En Windows, Python corre dentro de WSL.
@@ -54,7 +54,7 @@ Las pruebas cubren reservas simultáneas, precios, permisos, pagos, límites de 
 
 ## Antes de usarlo con una clínica de verdad
 
-- Cambia el contenido desde el panel y pon `SORDINA_DEMO=False` para quitar los avisos de muestra.
+- Cambia el contenido desde el panel y pon `ACUSTIKDENT_DEMO=False` para quitar los avisos de muestra.
 - Pide a un abogado que revise `/privacidad/`: es un punto de partida, no asesoría legal.
 - Confirma con el equipo clínico cada texto sobre tratamientos y materiales.
 - Pon HTTPS delante de Nginx, `ESQUEMA=https` y copias de seguridad de PostgreSQL.

@@ -8,6 +8,55 @@
    "imagen": "mascara-arena.webp"
   },
   {
+   "archivo": "atencion-alineadores",
+   "autor": "Quang Tri NGUYEN",
+   "usuario": "quangtri",
+   "id": "IFHuhRodKcQ",
+   "imagen": "atencion-alineadores-m.webp"
+  },
+  {
+   "archivo": "atencion-blanqueamiento",
+   "autor": "Shedrack Salami",
+   "usuario": "xtrovarts",
+   "id": "GKMQtxRe_Kg",
+   "imagen": "atencion-blanqueamiento-m.webp"
+  },
+  {
+   "archivo": "atencion-corona",
+   "autor": "Quang Tri NGUYEN",
+   "usuario": "quangtri",
+   "id": "vxGl2utBFRo",
+   "imagen": "atencion-corona-m.webp"
+  },
+  {
+   "archivo": "atencion-endodoncia",
+   "autor": "Shedrack Salami",
+   "usuario": "xtrovarts",
+   "id": "7lBJaJpS3z4",
+   "imagen": "atencion-endodoncia-m.webp"
+  },
+  {
+   "archivo": "atencion-implante",
+   "autor": "Quang Tri NGUYEN",
+   "usuario": "quangtri",
+   "id": "jmGrEfias_c",
+   "imagen": "atencion-implante-m.webp"
+  },
+  {
+   "archivo": "atencion-limpieza",
+   "autor": "Navy Medicine",
+   "usuario": "navymedicine",
+   "id": "w9C2A4LXu4o",
+   "imagen": "atencion-limpieza-m.webp"
+  },
+  {
+   "archivo": "atencion-resina",
+   "autor": "ANISH KUMAR",
+   "usuario": "merabt",
+   "id": "d3ksDplsnGk",
+   "imagen": "atencion-resina-m.webp"
+  },
+  {
    "archivo": "audifonos",
    "autor": "Jason Leung",
    "usuario": "ninjason",
@@ -29,13 +78,6 @@
    "imagen": "costillas-m.webp"
   },
   {
-   "archivo": "cuencos",
-   "autor": "Chiara David",
-   "usuario": "fundress84",
-   "id": "87TgnpER0gw",
-   "imagen": "cuencos-m.webp"
-  },
-  {
    "archivo": "cuerdas",
    "autor": "Robert Cavlovic",
    "usuario": "robi_event_visual",
@@ -48,6 +90,13 @@
    "usuario": "ryunosuke_kikuno",
    "id": "3qWWApV9IGE",
    "imagen": "curva-m.webp"
+  },
+  {
+   "archivo": "despedida",
+   "autor": "Dr. Dexter Mattox",
+   "usuario": "innova_implants",
+   "id": "EyOml1yugrM",
+   "imagen": "despedida-m.webp"
   },
   {
    "archivo": "escucha",
@@ -65,30 +114,30 @@
   },
   {
    "archivo": "esp-1",
-   "autor": "Usen Parmanov",
-   "usuario": "parmantegin",
-   "id": "YPyL2lt9eRM",
+   "autor": "SoyBreno",
+   "usuario": "soybrenofotografia",
+   "id": "7n50uixCBV8",
    "imagen": "esp-1-m.webp"
   },
   {
    "archivo": "esp-2",
-   "autor": "MD Duran",
-   "usuario": "mdesign85",
-   "id": "Viu9lkpXh0k",
+   "autor": "Navy Medicine",
+   "usuario": "navymedicine",
+   "id": "EGWbqNmfQDU",
    "imagen": "esp-2-m.webp"
   },
   {
    "archivo": "esp-3",
-   "autor": "Look Studio",
-   "usuario": "lookphoto",
-   "id": "-_rTpmjX16A",
+   "autor": "Shedrack Salami",
+   "usuario": "xtrovarts",
+   "id": "aeOMH0Dv8lc",
    "imagen": "esp-3-m.webp"
   },
   {
    "archivo": "esp-4",
-   "autor": "Md Mahdi",
-   "usuario": "mahdi17",
-   "id": "0AGPfdeM4Q8",
+   "autor": "Divaris Shirichena",
+   "usuario": "divaris",
+   "id": "KnYh9XvaKio",
    "imagen": "esp-4-m.webp"
   },
   {
@@ -97,13 +146,6 @@
    "usuario": "yogidan2012",
    "id": "jIGO-sMiCvQ",
    "imagen": "mascara-espuma.webp"
-  },
-  {
-   "archivo": "fieltro",
-   "autor": "João Reguengos",
-   "usuario": "yey_eye",
-   "id": "lZEJfmGkjOQ",
-   "imagen": "fieltro-m.webp"
   },
   {
    "archivo": "gota",
@@ -120,11 +162,11 @@
    "imagen": "laboratorio-m.webp"
   },
   {
-   "archivo": "lavanda",
-   "autor": "Felix Erdmann",
-   "usuario": "ferdmann",
-   "id": "swNrz0nhzLk",
-   "imagen": "lavanda-m.webp"
+   "archivo": "lampara",
+   "autor": "Erfan Amiri",
+   "usuario": "erfanamiri",
+   "id": "c5W7w6cFV88",
+   "imagen": "lampara-m.webp"
   },
   {
    "archivo": "listones",
@@ -174,13 +216,6 @@
    "usuario": "dentistozkanguner",
    "id": "wUpkWr3dAv8",
    "imagen": "mat-zirconio-m.webp"
-  },
-  {
-   "archivo": "modelo",
-   "autor": "Ozkan Guner",
-   "usuario": "dentistozkanguner",
-   "id": "qkx-vLxgF8Y",
-   "imagen": "modelo-m.webp"
   },
   {
    "archivo": "pan-de-oro",
@@ -253,6 +288,20 @@
    "imagen": "pieza-resina-m.webp"
   },
   {
+   "archivo": "portada-1",
+   "autor": "D Dental Office",
+   "usuario": "ddentalof1",
+   "id": "BiknMFl7iOw",
+   "imagen": "portada-1-m.webp"
+  },
+  {
+   "archivo": "portada-2",
+   "autor": "Mufid Majnun",
+   "usuario": "mufidpwt",
+   "id": "Kw711jhyKqo",
+   "imagen": "portada-2-m.webp"
+  },
+  {
    "archivo": "puerta",
    "autor": "Mari Neroli",
    "usuario": "fsmari",
@@ -260,18 +309,11 @@
    "imagen": "puerta-m.webp"
   },
   {
-   "archivo": "risa-1",
-   "autor": "engin akyurt",
-   "usuario": "enginakyurt",
-   "id": "IOfKsnlBiMw",
-   "imagen": "risa-1-m.webp"
-  },
-  {
-   "archivo": "risa-2",
-   "autor": "engin akyurt",
-   "usuario": "enginakyurt",
-   "id": "7XzgDjkspmQ",
-   "imagen": "risa-2-m.webp"
+   "archivo": "revision",
+   "autor": "Quang Tri NGUYEN",
+   "usuario": "quangtri",
+   "id": "Dn3RxYxXcwk",
+   "imagen": "revision-m.webp"
   },
   {
    "archivo": "sala",
@@ -279,20 +321,6 @@
    "usuario": "thegridrooms",
    "id": "SD1BHUbo7c8",
    "imagen": "sala-m.webp"
-  },
-  {
-   "archivo": "salida",
-   "autor": "Chad Madden",
-   "usuario": "chadmadden",
-   "id": "F0q2f4OAJaw",
-   "imagen": "salida-m.webp"
-  },
-  {
-   "archivo": "salida-2",
-   "autor": "Chad Madden",
-   "usuario": "chadmadden",
-   "id": "e7uctI3FokE",
-   "imagen": "salida-2-m.webp"
   },
   {
    "archivo": "seda-clara",
@@ -310,9 +338,9 @@
   },
   {
    "archivo": "sedacion",
-   "autor": "Torben Gettermann",
-   "usuario": "torben_gettermann",
-   "id": "LjMfO21ttps",
+   "autor": "Shedrack Salami",
+   "usuario": "xtrovarts",
+   "id": "IX5vs6sjSFo",
    "imagen": "sedacion-m.webp"
   },
   {
@@ -342,45 +370,58 @@
    "usuario": "docagile",
    "id": "DDi6R1DGnoQ",
    "imagen": "trabajo-m.webp"
-  },
-  {
-   "archivo": "trompeta",
-   "autor": "Miguel Alcântara",
-   "usuario": "miguelalcantara",
-   "id": "OLyrzpirrds",
-   "imagen": "trompeta-m.webp"
   }
  ],
  "videos": [
   {
-   "archivo": "agua",
-   "slug": "pouring-water-5gy4mixr3x",
-   "titulo": "Agua cayendo"
-  },
-  {
    "archivo": "agua-clara",
-   "slug": "pouring-water-into-a-glass-eshlhqggo8",
-   "titulo": "Agua en un vaso"
+   "titulo": "Agua en un vaso",
+   "enlace": "https://coverr.co/videos/pouring-water-into-a-glass-eshlhqggo8"
   },
   {
    "archivo": "audifonos",
-   "slug": "woman-putting-on-headphones-o2znlscmsr",
-   "titulo": "Ponerse los audífonos"
+   "titulo": "Ponerse los audífonos",
+   "enlace": "https://coverr.co/videos/woman-putting-on-headphones-o2znlscmsr"
   },
   {
    "archivo": "velas",
-   "slug": "burning-church-candles-v1y9sfoo09",
-   "titulo": "Velas"
+   "titulo": "Velas",
+   "enlace": "https://coverr.co/videos/burning-church-candles-v1y9sfoo09"
   },
   {
    "archivo": "piano",
-   "slug": "close-up-playing-the-piano-oipvdh0lrg",
-   "titulo": "Manos al piano"
+   "titulo": "Manos al piano",
+   "enlace": "https://coverr.co/videos/close-up-playing-the-piano-oipvdh0lrg"
   },
   {
    "archivo": "taza",
-   "slug": "a-transparent-cup-with-a-hot-beverage-nll4nxjtqo",
-   "titulo": "Una taza con té"
+   "titulo": "Una taza con té",
+   "enlace": "https://coverr.co/videos/a-transparent-cup-with-a-hot-beverage-nll4nxjtqo"
+  },
+  {
+   "archivo": "recibe",
+   "titulo": "El dentista recibe a la paciente",
+   "enlace": "https://mixkit.co/free-stock-video/patient-arriving-at-dental-office-12141/"
+  },
+  {
+   "archivo": "radiografia",
+   "titulo": "Miran juntos la radiografía",
+   "enlace": "https://mixkit.co/free-stock-video/checking-dental-x-rays-12140/"
+  },
+  {
+   "archivo": "equipo",
+   "titulo": "Dos personas atienden a la paciente",
+   "enlace": "https://mixkit.co/free-stock-video/dentist-and-his-assistant-working-with-a-patient-12139/"
+  },
+  {
+   "archivo": "espejo",
+   "titulo": "La paciente sigue el trabajo con un espejo",
+   "enlace": "https://mixkit.co/free-stock-video/dentist-cleaning-teeth-12144/"
+  },
+  {
+   "archivo": "atencion-carillas",
+   "titulo": "El dentista explica con un modelo",
+   "enlace": "https://mixkit.co/free-stock-video/dentist-explaining-a-denture-to-his-patient-12137/"
   }
  ]
 }

@@ -7,7 +7,7 @@
       "request": "launch",
       "command": "npm start",
       "serverReadyAction": {
-        "pattern": "Sordina lista en (https?://[^\\s\\u001b]+)",
+        "pattern": "AcustikDent lista en (https?://[^\\s\\u001b]+)",
         "uriFormat": "%s",
         "action": "openExternally"
       }

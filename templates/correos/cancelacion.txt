@@ -5,5 +5,5 @@ Cancelamos tu cita {{ cita.codigo }} del {{ cita.inicio|date:"l j \d\e F" }} a l
 Cuando quieras volver:
 {{ sitio }}/reservar/
 
-Sordina
+AcustikDent
 {% endautoescape %}

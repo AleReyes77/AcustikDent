@@ -6,10 +6,10 @@ from django.conf import settings
 from django.http import HttpRequest
 
 CLINICA = {
-    "nombre": "Sordina",
+    "nombre": "AcustikDent",
     "telefono": "+505 0000 0000",
     "telefono_enlace": "+50500000000",
-    "correo": "hola@sordina.example",
+    "correo": "hola@acustikdent.example",
     "zona": "Los Robles, Managua",
     "referencia": "A dos cuadras del parque, portón de latón",
     "lat": 12.1235,

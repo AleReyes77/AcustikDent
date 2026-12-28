@@ -2,7 +2,7 @@
 
 ## La idea
 
-Una sordina se pone en el instrumento para que suene más bajo. Es lo que promete la clínica y lo que hace el sitio: cada escena entra fuerte y se calla.
+El nombre junta la acústica con el dentista: la clínica promete bajar el ruido y el sitio hace lo mismo. Cada escena entra fuerte y se calla.
 
 ## Color
 
@@ -24,12 +24,16 @@ Una sordina se pone en el instrumento para que suene más bajo. Es lo que promet
 
 La cuña del *diminuendo*, el signo que en una partitura pide bajar. Es el botón, la ficha, el recorte de las fotos, el marcador del mapa y el fader que sigue la página.
 
+## Fotos
+
+La gente sale trabajando: dentistas con pacientes, en su clínica. El azul de guantes y uniformes se lleva al verde de fieltro y los blancos al marfil; la piel queda como estaba. Los videos pasan por la misma tabla de tono (`scripts/media`).
+
 ## Movimiento
 
 | Escena | Qué pasa |
 | --- | --- |
-| Portada | Las cuerdas vibran con el cursor y una onda de peso recorre el título |
-| La visita | Un medidor baja de 88 decibeles mientras se recorre la clínica |
+| Portada | Las cuerdas vibran con el cursor, una onda de peso recorre el título y se relevan dos fotos de dentistas con pacientes |
+| La visita | Videos de una consulta real, de la bienvenida a la despedida, mientras un medidor marca los decibeles |
 | Tratamientos | Cada pieza dental se deshace en pan de oro y aparece la siguiente |
 | Experiencias | Un carril horizontal de marcos que respiran |
 | Laboratorio | La muestra cambia con el material que se está leyendo |

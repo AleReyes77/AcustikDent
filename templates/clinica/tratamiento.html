@@ -1,9 +1,9 @@
 {% extends "base.html" %}{% load static l10n %}
-{% block titulo %}{{ tratamiento.nombre }} en Managua, ${{ tratamiento.precio|floatformat:"-2g" }}. Sordina{% endblock %}
+{% block titulo %}{{ tratamiento.nombre }} en Managua, ${{ tratamiento.precio|floatformat:"-2g" }}. AcustikDent{% endblock %}
 {% block descripcion %}{{ tratamiento.frase }} {{ tratamiento.duracion }} minutos, ${{ tratamiento.precio|floatformat:"-2g" }}. Mira las horas libres y reserva directo.{% endblock %}
-{% block og_titulo %}{{ tratamiento.nombre }} en Sordina{% endblock %}
+{% block og_titulo %}{{ tratamiento.nombre }} en AcustikDent{% endblock %}
 {% block og_descripcion %}{{ tratamiento.frase }}{% endblock %}
-{% block cabeza %}<script type="application/ld+json" nonce="{{ csp_nonce }}">{"@context":"https://schema.org","@type":"Offer","price":"{{ tratamiento.precio|unlocalize }}","priceCurrency":"USD","seller":{"@type":"Dentist","name":"Sordina"},"itemOffered":{"@type":"MedicalProcedure","name":"{{ tratamiento.nombre|escapejs }}","description":"{{ tratamiento.descripcion|escapejs }}"}}</script>{% endblock %}
+{% block cabeza %}<script type="application/ld+json" nonce="{{ csp_nonce }}">{"@context":"https://schema.org","@type":"Offer","price":"{{ tratamiento.precio|unlocalize }}","priceCurrency":"USD","seller":{"@type":"Dentist","name":"AcustikDent"},"itemOffered":{"@type":"MedicalProcedure","name":"{{ tratamiento.nombre|escapejs }}","description":"{{ tratamiento.descripcion|escapejs }}"}}</script>{% endblock %}
 {% block contenido %}
 <article class="detalle" data-tinta="clara">
   <header class="detalle__cabeza">
@@ -24,6 +24,7 @@
   <section class="pasos" aria-labelledby="t-pasos">
     <h2 class="pasos__titulo" id="t-pasos" data-callar>Qué pasa en la cita</h2>
     <ol class="pasos__lista">{% for paso in tratamiento.lista_de_pasos %}<li class="paso">{{ paso }}</li>{% endfor %}</ol>
+    {% if tratamiento.atencion %}<div class="pasos__marco" data-atencion><img class="pasos__foto" src="{{ tratamiento.atencion }}" alt="Una persona en el sillón mientras la atienden" loading="lazy" decoding="async"></div>{% endif %}
   </section>
   <a class="siguiente" href="{{ siguiente.get_absolute_url }}"><img class="siguiente__foto" src="{{ siguiente.imagen }}" alt="" loading="lazy"><span class="siguiente__antes">Ver también</span> <span class="siguiente__nombre">{{ siguiente.nombre }}</span></a>
 </article>

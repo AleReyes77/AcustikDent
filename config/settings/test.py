@@ -11,16 +11,16 @@ from config.settings.dev import DATABASES
 
 DEBUG = False
 # Las pruebas leen los archivos originales, no una carpeta ya publicada.
-STATIC_ROOT = Path(tempfile.gettempdir()) / "sordina-static"
+STATIC_ROOT = Path(tempfile.gettempdir()) / "acustikdent-static"
 STATIC_ROOT.mkdir(exist_ok=True)
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 
 # En un archivo, y no en memoria: las pruebas de concurrencia abren varias conexiones reales.
-TEST_FILE = Path(tempfile.gettempdir()) / "sordina-test.sqlite3"
+TEST_FILE = Path(tempfile.gettempdir()) / "acustikdent-test.sqlite3"
 DATABASES = {"default": {**DATABASES["default"], "TEST": {"NAME": TEST_FILE}}}
 
 if url := os.environ.get("DATABASE_URL"):
     DATABASES = {"default": {**dj_database_url.parse(url)}}
 
-MEDIA_ROOT = Path(tempfile.gettempdir()) / "sordina-media"
+MEDIA_ROOT = Path(tempfile.gettempdir()) / "acustikdent-media"
 MAILERS = {"default": {"BACKEND": "django.core.mail.backends.locmem.EmailBackend"}}

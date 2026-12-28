@@ -147,7 +147,7 @@ export async function mapa(caja: HTMLElement): Promise<void> {
     lapiz.font = `900 ${l * 0.62}px "Hepta Slab Variable", serif`;
     lapiz.textAlign = "center";
     lapiz.textBaseline = "middle";
-    lapiz.fillText("S", x - l * 0.16, y + l * 0.03);
+    lapiz.fillText("A", x - l * 0.16, y + l * 0.03);
     lapiz.textBaseline = "alphabetic";
   }
 

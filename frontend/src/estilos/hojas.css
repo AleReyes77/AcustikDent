@@ -47,6 +47,10 @@
 .detalle__cuerpo > p:last-child { grid-column: 2; }
 .pasos { padding: 14vh var(--borde); background: var(--porcelana); color: var(--tinta); }
 .pasos__titulo { font-size: var(--t4); margin-bottom: 8vh; }
+.pasos:has(.pasos__marco) { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 6vw; align-items: start; }
+.pasos:has(.pasos__marco) .pasos__titulo { grid-column: 1 / -1; }
+.pasos__marco { position: sticky; top: 12vh; overflow: hidden; height: 74vh; margin-right: calc(var(--borde) * -1); }
+.pasos__foto { width: 100%; height: 100%; object-fit: cover; }
 .pasos__lista { counter-reset: paso; display: grid; gap: 5vh; }
 .paso { counter-increment: paso; display: grid; grid-template-columns: minmax(4rem, 14vw) 1fr; align-items: baseline; font-size: var(--t2); line-height: 1.3; max-width: 62rem; }
 .paso::before { content: counter(paso); font: 900 var(--t4) / 0.9 "Hepta Slab Variable", serif; letter-spacing: -0.05em; }
@@ -60,6 +64,8 @@
 @media (max-width: 800px) {
   .hoja { padding-top: 7rem; }
   .detalle__cuerpo { grid-template-columns: 1fr; }
+  .pasos:has(.pasos__marco) { grid-template-columns: 1fr; }
+  .pasos__marco { position: relative; top: 0; height: 52vh; margin: 0 calc(var(--borde) * -1) 7vh; grid-row: 2; }
   .detalle__cuerpo > p:last-child { grid-column: 1; }
   .datos > div { grid-template-columns: 1fr; gap: 0.1rem; }
   .ficha--fila { grid-template-columns: 1fr; }

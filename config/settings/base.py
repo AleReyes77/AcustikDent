@@ -109,7 +109,7 @@ SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 X_FRAME_OPTIONS = "DENY"
 SESSION_COOKIE_SAMESITE = "Lax"
 
-DEFAULT_FROM_EMAIL = env.text("DEFAULT_FROM_EMAIL", "Sordina <citas@sordina.example>")
+DEFAULT_FROM_EMAIL = env.text("DEFAULT_FROM_EMAIL", "AcustikDent <citas@acustikdent.example>")
 # Dirección pública del sitio: los correos la necesitan para enlazar cada cita.
 SITE_URL = env.text("SITE_URL", "http://localhost:5590").rstrip("/")
 
@@ -117,7 +117,7 @@ SITE_URL = env.text("SITE_URL", "http://localhost:5590").rstrip("/")
 
 REGLAS = Reglas()
 # Mientras esté activo, el sitio avisa que la clínica es inventada.
-DEMO = env.flag("SORDINA_DEMO", True)
+DEMO = env.flag("ACUSTIKDENT_DEMO", True)
 # Cuántos proxies propios hay delante. Con 0 se ignora X-Forwarded-For, que cualquiera falsifica.
 TRUSTED_PROXIES = env.number("TRUSTED_PROXIES", 0)
 # Sin estas claves no hay cobro en línea: la cita se paga en la clínica.

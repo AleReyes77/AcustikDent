@@ -1,7 +1,7 @@
 [project]
-name = "sordina"
+name = "acustikdent"
 version = "1.0.0"
-description = "Sitio y agenda de Sordina, una clínica dental que baja el volumen"
+description = "Sitio y agenda de AcustikDent, una clínica dental que baja el volumen"
 requires-python = ">=3.14"
 dependencies = [
     "django>=6.1.4,<6.2",

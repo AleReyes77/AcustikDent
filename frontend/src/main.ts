@@ -75,5 +75,11 @@ if (raiz.dataset.pagina === "inicio") {
     else callarAlLlegar(titulo);
   }
   for (const paso of $$(".paso")) gsap.from(paso, { x: -80, opacity: 0, ease: "none", scrollTrigger: { trigger: paso, start: "top 96%", end: "top 66%", scrub: 0.5 } });
+  const atencion = $("[data-atencion]");
+  if (atencion) {
+    const abre = { trigger: ".pasos", start: "top 70%", end: "top 5%", scrub: 0.5 };
+    gsap.fromTo(atencion, { clipPath: "polygon(100% 0%, 100% 0%, 100% 100%, 100% 88%)" }, { clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)", ease: "none", scrollTrigger: abre });
+    gsap.fromTo($("img", atencion)!, { scale: 1.3, xPercent: 9 }, { scale: 1.06, xPercent: -2, ease: "none", scrollTrigger: { trigger: ".pasos", start: "top bottom", end: "bottom top", scrub: true } });
+  }
   gsap.from(".ficha > *, .boleto__acciones > *, .datos > *", { opacity: 0, y: 24, duration: 0.9, ease: "expo.out", stagger: 0.05, delay: 0.25, clearProps: "all" });
 }

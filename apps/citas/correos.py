@@ -29,7 +29,7 @@ def _enviar(pk: int, plantilla: str, asunto: str) -> None:
 
 @task
 def confirmar(pk: int) -> None:
-    _enviar(pk, "confirmacion", "Tu cita en Sordina: {codigo}")
+    _enviar(pk, "confirmacion", "Tu cita en AcustikDent: {codigo}")
 
 
 @task

@@ -240,6 +240,6 @@ class CuponAdmin(admin.ModelAdmin):  # type: ignore[type-arg]
         return f"{cupon.usos} de {cupon.usos_maximos}"
 
 
-admin.site.site_header = "Sordina, panel de la clínica"
-admin.site.site_title = "Sordina"
+admin.site.site_header = "AcustikDent, panel de la clínica"
+admin.site.site_title = "AcustikDent"
 admin.site.index_title = "Hoy en la clínica"

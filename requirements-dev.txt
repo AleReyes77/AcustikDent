@@ -7,27 +7,27 @@ ast-serialize==0.13.1
 colorama==0.4.6 ; sys_platform == 'win32'
     # via pytest
 dj-database-url==3.2.0
-    # via sordina (pyproject.toml)
+    # via acustikdent (pyproject.toml)
 django==6.1.4
     # via
-    #   sordina (pyproject.toml)
+    #   acustikdent (pyproject.toml)
     #   dj-database-url
     #   django-stubs
     #   django-stubs-ext
 django-stubs==6.1.4
-    # via sordina (pyproject.toml:dev)
+    # via acustikdent (pyproject.toml:dev)
 django-stubs-ext==6.1.4
     # via django-stubs
 execnet==2.1.2
     # via pytest-xdist
 gunicorn==27.0.1
-    # via sordina (pyproject.toml)
+    # via acustikdent (pyproject.toml)
 iniconfig==2.3.1
     # via pytest
 librt==0.17.0 ; platform_python_implementation != 'PyPy'
     # via mypy
 mypy==2.5.0
-    # via sordina (pyproject.toml:dev)
+    # via acustikdent (pyproject.toml:dev)
 mypy-extensions==1.2.0
     # via
     #   librt
@@ -37,13 +37,13 @@ packaging==26.4
 pathspec==1.1.1
     # via mypy
 pillow==13.0.0
-    # via sordina (pyproject.toml)
+    # via acustikdent (pyproject.toml)
 pluggy==1.7.0
     # via
     #   pytest
     #   pytest-xdist
 psycopg==3.3.11
-    # via sordina (pyproject.toml)
+    # via acustikdent (pyproject.toml)
 psycopg-binary==3.3.11 ; implementation_name != 'pypy'
     # via psycopg
 pygments==2.21.1
@@ -53,13 +53,13 @@ pytest==9.2.0
     #   pytest-django
     #   pytest-xdist
 pytest-django==4.14.0
-    # via sordina (pyproject.toml:dev)
+    # via acustikdent (pyproject.toml:dev)
 pytest-xdist==3.9.0
-    # via sordina (pyproject.toml:dev)
+    # via acustikdent (pyproject.toml:dev)
 redis==8.2.1
-    # via sordina (pyproject.toml)
+    # via acustikdent (pyproject.toml)
 ruff==0.17.8
-    # via sordina (pyproject.toml:dev)
+    # via acustikdent (pyproject.toml:dev)
 sqlparse==0.6.1
     # via django
 types-pyyaml==6.0.12.20261226
@@ -74,4 +74,4 @@ tzdata==2026.6 ; sys_platform == 'win32'
     #   django
     #   psycopg
 whitenoise==6.12.0
-    # via sordina (pyproject.toml)
+    # via acustikdent (pyproject.toml)

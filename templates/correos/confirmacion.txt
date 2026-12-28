@@ -1,6 +1,6 @@
 {% autoescape off %}Hola, {{ cita.nombre }}:
 
-Tu cita en Sordina quedó guardada.
+Tu cita en AcustikDent quedó guardada.
 
 {{ cita.inicio|date:"l j \d\e F" }}, a las {{ cita.inicio|date:"H:i" }}
 {{ cita.tratamiento.nombre }} con {{ cita.especialista.nombre }}
@@ -12,5 +12,5 @@ Para verla, cambiarla o cancelarla (hasta {{ reglas.horas_para_cambiar }} horas 
 
 Ese enlace es solo tuyo: no lo compartas.
 
-Sordina
+AcustikDent
 {% endautoescape %}

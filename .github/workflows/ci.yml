@@ -48,7 +48,7 @@ jobs:
           printf 'SECRET_KEY=%s\nPOSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 40)" "$(openssl rand -hex 16)" > .env
           docker compose up --build --wait --wait-timeout 240
           curl --fail --silent --show-error http://localhost:8000/ -o portada.html
-          grep -q "Sordina" portada.html
+          grep -q "AcustikDent" portada.html
           # Los archivos los entrega Nginx, con caché larga.
           archivo=$(grep -oE '/static/dist/assets/[^"]+\.js' portada.html | head -1)
           curl --fail --silent --show-error -I "http://localhost:8000$archivo" | grep -i "immutable"

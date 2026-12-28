@@ -7,5 +7,5 @@ Tu cita {{ cita.codigo }} tiene hora nueva:
 
 {{ sitio }}{{ cita.get_absolute_url }}
 
-Sordina
+AcustikDent
 {% endautoescape %}

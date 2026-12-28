@@ -28,10 +28,10 @@ void main() {
 
 const fragmento = /* glsl */ `
 varying vec2 vUv;
-uniform sampler2D tA, tA2, tB, tB2, tM, tOro, tEncima;
-uniform vec4 eA, eB, eEncima, sA, sB, uForma;
+uniform sampler2D tA, tA2, tB, tB2, tM, tOro;
+uniform vec4 eA, eB, sA, sB, uForma;
 uniform vec3 uTela, uAjusteA, uAjusteB;
-uniform float mA, mB, uP, uT, uVol, uAspecto, uEncima, uOro;
+uniform float mA, mB, uP, uT, uVol, uAspecto, uOro;
 uniform vec2 uRaton;
 
 /* Una toma: la cámara nunca se queda quieta, y lo claro (el sujeto) se adelanta a lo oscuro.
@@ -48,9 +48,10 @@ vec3 toma(sampler2D t, sampler2D t2, float mezcla, vec4 e, vec3 ajuste, vec2 uv)
   }
   vec3 c = texture2D(t, g).rgb;
   if (mezcla > 0.0) {
-    float m = textureLod(tM, uv, 2.0).r;
-    float k = smoothstep(m - 0.22, m + 0.22, mezcla * 1.5 - 0.25);
-    c = mix(c, texture2D(t2, g + vec2(0.035 * (1.0 - k), 0.0) * e.xy).rgb, k);
+    // Un corte limpio y en cuña, con el canto de latón: dos caras distintas no se pueden fundir.
+    float lado = uv.x + (uv.y - 0.5) * 0.3 - mix(-0.2, 1.2, mezcla);
+    if (lado < 0.0) c = texture2D(t2, g + vec2(0.09 * (1.0 - mezcla), 0.0) * e.xy).rgb;
+    c = mix(c, vec3(0.765, 0.604, 0.306), 1.0 - smoothstep(0.0025, 0.0045, abs(lado)));
   }
   return c;
 }
@@ -87,11 +88,6 @@ void main() {
     c = mix(c, oro * (0.5 + 0.8 * m), hoja);
     c += oro * pow(cerca, 7.0) * 0.45 * arco * uOro;
   }
-  if (uEncima > 0.0) {
-    vec3 agua = texture2D(tEncima, uv * eEncima.xy + eEncima.zw).rgb;
-    agua = max(agua - 0.16, 0.0) * 1.19;
-    c += agua * uEncima * smoothstep(0.05, 0.7, uv.x);
-  }
   // Grano fino: evita que los fondos oscuros se vean a franjas.
   float grano = fract(sin(dot(gl_FragCoord.xy + fract(uT) * 61.0, vec2(12.9898, 78.233))) * 43758.5453);
   gl_FragColor = vec4(c + (grano - 0.5) * 0.022, 1.0);
@@ -111,12 +107,12 @@ function uniformes() {
   const vacia = new Texture();
   return {
     tA: { value: vacia as Texture }, tA2: { value: vacia as Texture }, tB: { value: vacia as Texture }, tB2: { value: vacia as Texture },
-    tM: { value: vacia as Texture }, tOro: { value: vacia as Texture }, tEncima: { value: vacia as Texture },
-    eA: { value: new Vector4(1, 1, 0, 0) }, eB: { value: new Vector4(1, 1, 0, 0) }, eEncima: { value: new Vector4(1, 1, 0, 0) },
+    tM: { value: vacia as Texture }, tOro: { value: vacia as Texture },
+    eA: { value: new Vector4(1, 1, 0, 0) }, eB: { value: new Vector4(1, 1, 0, 0) },
     sA: { value: new Vector4() }, sB: { value: new Vector4() }, uForma: { value: new Vector4() }, uTela: { value: new Vector3() },
     uAjusteA: { value: new Vector3(1, 0, 0) }, uAjusteB: { value: new Vector3(1, 0, 0) },
     mA: { value: 0 }, mB: { value: 0 }, uP: { value: 0 }, uT: { value: 0 }, uVol: { value: 0 }, uAspecto: { value: 1 },
-    uEncima: { value: 0 }, uOro: { value: 0 }, uRaton: { value: new Vector2() },
+    uOro: { value: 0 }, uRaton: { value: new Vector2() },
   };
 }
 

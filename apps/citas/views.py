@@ -272,7 +272,7 @@ def calendario_ics(request: HttpRequest, clave: uuid.UUID) -> HttpResponse:
         "\r\n".join(texto.strip().splitlines()) + "\r\n",
         content_type="text/calendar; charset=utf-8",
     )
-    respuesta["Content-Disposition"] = f'attachment; filename="sordina-{cita.codigo}.ics"'
+    respuesta["Content-Disposition"] = f'attachment; filename="acustikdent-{cita.codigo}.ics"'
     return respuesta
 
 

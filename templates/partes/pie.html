@@ -23,9 +23,9 @@
       {% for nombre, enlace in clinica.redes %}<p><a href="{{ enlace }}" rel="noopener" target="_blank">{{ nombre }}</a></p>{% endfor %}
     </div>
   </div>
-  <p class="pie__marca">{% include "partes/marca.html" %}<span class="oculto">Sordina</span></p>
+  <p class="pie__marca">{% include "partes/marca.html" %}<span class="oculto">AcustikDent</span></p>
   <div class="pie__legal">
-    <p>{% if demo %}Sordina es una clínica inventada para mostrar este sitio: ni el equipo, ni las opiniones, ni el teléfono son reales.{% else %}© {% now "Y" %} Sordina{% endif %}</p>
+    <p>{% if demo %}AcustikDent es una clínica inventada para mostrar este sitio: ni el equipo, ni las opiniones, ni el teléfono son reales.{% else %}© {% now "Y" %} AcustikDent{% endif %}</p>
     <p><a href="{% url 'clinica:privacidad' %}">Tus datos</a> <a href="{% url 'clinica:creditos' %}">Fotos y créditos</a></p>
   </div>
 </footer>

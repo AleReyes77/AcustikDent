@@ -3,13 +3,13 @@
   <button class="menu__cerrar" type="button" data-cierra-menu>Cerrar</button>
   <nav class="menu__lista" aria-label="Principal">
     {% url 'clinica:inicio' as inicio %}
-    <a href="{{ inicio }}#visita" data-foto="{% static 'img/llegada-m.webp' %}">La visita</a>
-    <a href="{{ inicio }}#tratamientos" data-foto="{% static 'img/pieza-carillas-m.webp' %}">Tratamientos</a>
+    <a href="{{ inicio }}#visita" data-foto="{% static 'img/radiografia-m.webp' %}">La visita</a>
+    <a href="{{ inicio }}#tratamientos" data-foto="{% static 'img/atencion-carillas-m.webp' %}">Tratamientos</a>
     <a href="{{ inicio }}#laboratorio" data-foto="{% static 'img/mat-disilicato-m.webp' %}">Laboratorio</a>
     <a href="{{ inicio }}#especialistas" data-foto="{% static 'img/esp-1-m.webp' %}">Especialistas</a>
-    <a href="{{ inicio }}#galeria" data-foto="{% static 'img/costillas-m.webp' %}">Galería</a>
+    <a href="{{ inicio }}#galeria" data-foto="{% static 'img/espejo-m.webp' %}">Galería</a>
     <a href="{{ inicio }}#ubicacion" data-foto="{% static 'img/puerta-m.webp' %}">Ubicación</a>
-    <a href="{% url 'citas:reservar' %}" data-foto="{% static 'img/audifonos-m.webp' %}">Reservar cita</a>
+    <a href="{% url 'citas:reservar' %}" data-foto="{% static 'img/portada-1-m.webp' %}">Reservar cita</a>
   </nav>
   <div class="menu__foto" data-menu-foto aria-hidden="true"></div>
   <div class="menu__pie">

@@ -1,19 +1,19 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Sordina//Citas//ES
+PRODID:-//AcustikDent//Citas//ES
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:{{ cita.clave }}@sordina
+UID:{{ cita.clave }}@acustikdent
 DTSTAMP:{{ ahora }}
 DTSTART:{{ inicio }}
 DTEND:{{ fin }}
-SUMMARY:{{ cita.tratamiento.nombre }} en Sordina
+SUMMARY:{{ cita.tratamiento.nombre }} en AcustikDent
 DESCRIPTION:Con {{ cita.especialista.nombre }}. Código {{ cita.codigo }}.
-LOCATION:Sordina\, Los Robles\, Managua
+LOCATION:AcustikDent\, Los Robles\, Managua
 STATUS:{% if cita.estado == "cancelada" %}CANCELLED{% else %}CONFIRMED{% endif %}
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Tu cita en Sordina es mañana
+DESCRIPTION:Tu cita en AcustikDent es mañana
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

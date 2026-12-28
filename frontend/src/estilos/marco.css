@@ -5,8 +5,9 @@
 .cabecera__marca { text-decoration: none; font-size: 1.7rem; line-height: 1; padding: 0.5rem 0; }
 .marca { font-family: "Hepta Slab Variable", Rockwell, serif; letter-spacing: -0.035em; white-space: nowrap; }
 .marca b { display: inline-block; transition: font-weight 0.5s var(--sale); }
-.marca b:nth-child(1) { font-weight: 900; margin-right: 0.05em; } .marca b:nth-child(2) { font-weight: 760; } .marca b:nth-child(3) { font-weight: 610; } .marca b:nth-child(4) { font-weight: 450; }
-.marca b:nth-child(5) { font-weight: 310; } .marca b:nth-child(6) { font-weight: 190; } .marca b:nth-child(7) { font-weight: 90; }
+.marca b:nth-child(1) { font-weight: 900; } .marca b:nth-child(2) { font-weight: 820; } .marca b:nth-child(3) { font-weight: 740; } .marca b:nth-child(4) { font-weight: 660; }
+.marca b:nth-child(5) { font-weight: 580; } .marca b:nth-child(6) { font-weight: 500; } .marca b:nth-child(7) { font-weight: 420; } .marca b:nth-child(8) { font-weight: 340; }
+.marca b:nth-child(9) { font-weight: 250; } .marca b:nth-child(10) { font-weight: 170; } .marca b:nth-child(11) { font-weight: 90; }
 a:hover > .marca b { font-weight: 900; }
 .cabecera__fin { display: flex; align-items: center; gap: clamp(0.9rem, 2vw, 2rem); }
 .cabecera__boton { min-height: 2.75rem; font-size: 1rem; font-weight: 560; }
@@ -72,16 +73,19 @@ a:hover > .marca b { font-weight: 900; }
 .pie__datos p { margin-bottom: 0.45rem; }
 .pie__datos a { display: inline-block; padding: 0.2rem 0; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 .pie__datos a:hover { text-decoration-color: currentColor; }
-.pie__marca { font-size: 21vw; line-height: 0.95; margin-left: -0.05em; }
+.pie__marca { font-size: 13.3vw; line-height: 0.95; margin-left: -0.05em; }
 .pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 2rem; font-size: 0.95rem; }
 .pie__legal p:first-child { max-width: 62ch; }
 .pie__legal a { margin-left: 1.2rem; }
 @media (max-width: 800px) {
   .cabecera { padding-block: 0.8rem; }
-  .cabecera__marca { font-size: 1.45rem; }
+  .cabecera__marca { font-size: min(1.3rem, 4.4vw); }
+  .cabecera__fin { gap: 0.7rem; }
+  .cabecera__boton { font-size: 0.95rem; }
   .menu[open] { grid-template-columns: 1fr; }
   .menu__foto { display: none; }
   .pie__datos { grid-template-columns: 1fr 1fr; }
   .pie__legal a { margin: 0 1.2rem 0 0; }
 }
 @media (max-width: 480px) { .cabecera [data-sonido] span { display: none; } .pie__datos { gap: 2rem 1.2rem; font-size: 1rem; } .pie__datos p { overflow-wrap: anywhere; } }
+@media (max-width: 340px) { .cabecera [data-sonido] { display: none; } }

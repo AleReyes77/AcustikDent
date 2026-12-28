@@ -9,5 +9,5 @@ db.sqlite3*
 node_modules/
 static/dist/
 staticfiles/
-media/
+/media/
 vista/
