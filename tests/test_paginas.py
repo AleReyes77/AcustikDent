@@ -32,6 +32,9 @@ def test_cada_pagina_abre_y_respeta_la_politica(client: Client, clinica: None, r
     assert client.head(ruta).status_code == 200  # así preguntan los buscadores y WhatsApp
     politica = respuesta["Content-Security-Policy"]
     assert "unsafe" not in politica
+    assert "require-trusted-types-for 'script'" in politica
+    assert "camera=()" in respuesta["Permissions-Policy"]
+    assert respuesta["Cross-Origin-Resource-Policy"] == "same-origin"
     nonce = re.search(r"'nonce-([^']+)'", politica)
     assert nonce
     # Un estilo en línea o un guion sin nonce no funcionaría en el navegador.

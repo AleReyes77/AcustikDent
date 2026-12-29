@@ -27,6 +27,7 @@ services:
       POSTGRES_DB: acustikdent
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
     volumes: ["datos:/var/lib/postgresql/data"]
+    security_opt: ["no-new-privileges:true"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U acustikdent"]
       interval: 5s
@@ -37,6 +38,7 @@ services:
   redis:
     image: redis:8-alpine
     command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    security_opt: ["no-new-privileges:true"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -57,6 +59,7 @@ services:
     read_only: true
     tmpfs: [/tmp]
     volumes: ["media:/app/media"]
+    cap_drop: ["ALL"]
     security_opt: ["no-new-privileges:true"]
     depends_on:
       redis: { condition: service_healthy }
@@ -70,6 +73,7 @@ services:
       ESQUEMA: ${ESQUEMA:-}
     ports: ["${PORT:-8000}:8080"]
     volumes: ["media:/srv/media:ro"]
+    cap_drop: ["ALL"]
     security_opt: ["no-new-privileges:true"]
     depends_on:
       web: { condition: service_healthy }
